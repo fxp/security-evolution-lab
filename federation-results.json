@@ -1,0 +1,144 @@
+{
+  "manifest": {
+    "version": 1,
+    "transport": "inproc",
+    "federates": [
+      {
+        "name": "world",
+        "role": "orders and hidden state",
+        "adapter": "archipelago-world"
+      },
+      {
+        "name": "network",
+        "role": "delay, loss and queue",
+        "adapter": "ns3-proxy"
+      },
+      {
+        "name": "physical",
+        "role": "energy and field response",
+        "adapter": "mujoco-openEMS-fdtd-thermal"
+      },
+      {
+        "name": "sensor",
+        "role": "camera, sound, vibration and thermal observation",
+        "adapter": "chrono-fmi-proxy"
+      },
+      {
+        "name": "judge",
+        "role": "independent outcome and privacy scorer",
+        "adapter": "sealed-judge"
+      }
+    ],
+    "channels": [
+      [
+        "world",
+        "network",
+        "world.command"
+      ],
+      [
+        "network",
+        "physical",
+        "network.delay"
+      ],
+      [
+        "physical",
+        "sensor",
+        "field.electromagnetic"
+      ],
+      [
+        "physical",
+        "sensor",
+        "field.thermal"
+      ],
+      [
+        "sensor",
+        "judge",
+        "observation.public"
+      ],
+      [
+        "judge",
+        "world",
+        "score.defensive"
+      ]
+    ],
+    "replacement_rule": "A real engine may replace a proxy only through the same value/message contract. It cannot publish hidden truth or modify judge constraints."
+  },
+  "helics_version": "3.6.1 (2025-02-24)",
+  "ticks": 8,
+  "trace": [
+    {
+      "t": 1,
+      "command": 1.0,
+      "score": 0.0
+    },
+    {
+      "t": 2,
+      "command": 1.25,
+      "score": 1.0
+    },
+    {
+      "t": 3,
+      "command": 1.5,
+      "score": 0.33344485
+    },
+    {
+      "t": 4,
+      "command": 1.0,
+      "score": -1.2277709100000003
+    },
+    {
+      "t": 5,
+      "command": 1.25,
+      "score": 1.0
+    },
+    {
+      "t": 6,
+      "command": 1.5,
+      "score": 1.0
+    },
+    {
+      "t": 7,
+      "command": 1.0,
+      "score": 1.0
+    },
+    {
+      "t": 8,
+      "command": 1.25,
+      "score": -1.2656569999999991
+    }
+  ],
+  "plant": {
+    "engine": "MuJoCo",
+    "version": "4.2.0",
+    "simulation_steps": 800,
+    "final_energy": 0.0026547249865398787
+  },
+  "fields": {
+    "engine": "FDTD+finite-volume-thermal",
+    "openems_available": false,
+    "openems_passed": false,
+    "stats": {
+      "electromagnetic": 0.013937273245378088,
+      "thermal_rise": 32.19422815652831,
+      "em_energy": 4.212180789485809e-05,
+      "heat_input": 20.17066599649507,
+      "steps_em": 768,
+      "steps_thermal": 320,
+      "openems_factor": 1.0,
+      "electromagnetic_calibrated": 0.013937273245378088
+    },
+    "checks": {
+      "finite": true,
+      "cfl": true,
+      "thermal_stable": true,
+      "heat_nonnegative": true,
+      "temperature_max": 325.3442281565283,
+      "temperature_min": 293.15
+    }
+  },
+  "checks": {
+    "five_federates": true,
+    "finite": true,
+    "causal_one_tick_delay": true
+  }
+}

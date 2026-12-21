@@ -1,0 +1,17 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "pairs": 128,
+  "baseline": {
+    "equal": 0
+  },
+  "proposal": {
+    "equal": 0
+  },
+  "validation": {
+    "components": 2,
+    "states": 2,
+    "outputs": 2,
+    "connections": 0
+  },
+  "claim": "测试只改变一个匿名输入。输出一致性是玩具指标，不代表现实隐私。"
+}

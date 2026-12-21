@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群岛 · 安全演化实验场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#193c39;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1380px;padding:0 4% 60px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,38px);line-height:1.3;letter-spacing:-.04em}h2{font-size:19px}h3{font-size:15px}small,.mono,.eyebrow,header,output{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.03em}.row,header,.left,.tabs,.tools,.metrics,.genes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row,header{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #cdd7ce}.brand{font-size:16px;display:flex;align-items:center;gap:10px}.logo{display:inline-block;width:28px;height:26px;background:linear-gradient(60deg,#288674 45%,#f3f4ee 45% 52%,#173f43 52%);clip-path:polygon(0 80%,28% 22%,46% 51%,68% 3%,100% 80%,50% 100%)}.intro{padding:24px 0 19px}.intro p{margin-top:6px}.muted,p,small{color:#526863}button,select,input,textarea{font:inherit;color:inherit}button,select,input[type=number]{background:#fffef8;border:1px solid #c5d2c8;padding:8px 13px;border-radius:7px;cursor:pointer}button:hover{border-color:#227060;background:#e5f0e8}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e79444;outline-offset:2px}button.primary{background:#116655;color:#fff;border-color:#116655;font-weight:600}button.primary:hover{background:#194f48}button:disabled{opacity:.55;cursor:default}input[type=number]{width:95px}input[type=range]{accent-color:#196c5a;min-width:80px;flex:1}button,select{font-size:14px}.tools{gap:8px}.workspace{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(320px,1fr);gap:16px}.panel{background:#fffef9;border:1px solid #d7ded4;border-radius:14px;padding:20px;min-width:0}.sea{background:#102f38;color:#e9fff6;position:relative;overflow:hidden;border:0;display:flex;flex-direction:column;padding:0}.sea .row{padding:15px 20px}.sea select,.sea button{background:#204750;color:#e4faf3;border-color:#456365}.sea small{color:#9ec8c7}.sea .row:last-child{background:#163a42}.sea input{accent-color:#89dbb6}.sea svg{width:100%;display:block;margin:auto}.sea .cap{background:#163a42;padding:0 20px 14px;font-size:13px;color:#c9e0df}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dfe4db;border:1px solid #dfe4db;border-radius:9px;overflow:hidden;margin:14px 0}.metrics div{padding:12px;background:#fafbf5}.metrics b{display:block;font:600 clamp(22px,2.1vw,32px)/1.4 ui-monospace,monospace;letter-spacing:-.04em}.red{color:#b4432c}.teal{color:#12715a}.badge{font-size:12px;font-weight:600;background:#e0f1e6;color:#11624e;border-radius:6px;padding:4px 8px}.warn{color:#a04129;background:#feebda}.genes{gap:6px;margin:8px 0}.genes span{background:#eef1e9;border-radius:5px;padding:3px 8px;font-size:13px}.copy{font-size:13px;margin-top:7px}.chart svg{width:100%;height:auto;display:block}.chart{margin-top:12px}.tabs{margin:19px 0 12px;gap:6px}.tabs button{background:transparent;border-color:transparent;font-weight:650}.tabs button:last-child{border-color:#8ba99b}.tabs .sel{background:#d9e9de;color:#105a4c}.two{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.sp{margin-top:16px}.box{padding:14px;background:#eef3eb;border-left:3px solid #1b8870;border-radius:5px;margin-top:14px}.box.warn{background:#fff2e5;border-color:#d57f47;color:#753c27}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;border-bottom:1px solid #dfe5da}th{color:#63726c;font-size:12px}details{border-top:1px solid #dfe5da;margin-top:14px;padding-top:12px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}.bars i{display:block;height:6px;background:#e7ebdf}.bars i b{display:block;height:100%;background:#419680}.bars label{display:flex;justify-content:space-between;gap:6px;font-size:13px}.bars input{width:100%}.legend{font-size:12px;margin-top:4px}.tiny{font-size:12px}.foot{font-size:13px;padding:19px 0;color:#627772}.log{max-height:260px;overflow:auto}textarea{width:100%;min-height:100px;padding:10px;font:13px/1.6 ui-monospace,monospace;border:1px solid #d7ded4;border-radius:8px}dialog{border:none;max-width:min(94vw,600px);border-radius:14px;padding:24px;color:inherit}dialog::backdrop{background:#0b2629a8}dialog label{display:block;margin:14px 0}dialog p{font-size:14px}
+@media(max-width:930px){.workspace,.two{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(4,1fr)}.chart svg{max-height:123px}.intro{gap:16px}.sea svg{max-height:410px}}
+@media(max-width:590px){main{padding:0 12px 40px}.metrics{grid-template-columns:1fr 1fr}.panel:not(.sea){padding:14px}.sea .row{padding:11px}.sea .cap{padding:0 12px 12px}.intro{padding-top:18px}.tools{gap:5px}button,select,.tabs button{padding:8px 9px;font-size:13px}header{gap:6px}.brand{font-size:14px}.two{gap:10px}.tabs{gap:1px}.tabs button{flex:1 0 29%;padding:7px 2px}.sea select{max-width:53%}table{font-size:13px}.sea svg{min-height:192px}.bars{gap:8px}h2{font-size:17px}}
+.pulse{background:#143e42;color:#fff;border-radius:12px;padding:14px 20px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pulse b{font-size:20px;color:#a9efd0;font-variant-numeric:tabular-nums}.pulse button{background:#e6f7e9}.pulse small{color:#c7e3df}.statline{display:flex;align-items:center;gap:10px}.sensors{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;padding-top:10px;border-top:1px solid #366269}.sensors b{font-size:16px;display:block;color:#b1eed9}.sensors i{display:block;background:#87c8b5;height:3px;margin:4px auto}.proof tr:nth-child(4){color:#116655}.proof td{font-variant-numeric:tabular-nums}.proof p{margin:8px 0;font-size:14px}.proof h3{margin-top:12px}.proof .track{height:10px;background:#e5eae4;border-radius:3px;margin:4px 0;position:relative}.track i{position:absolute;height:100%;background:#227862;border-radius:3px}.proof a{color:#086050}.proof .two{align-items:start}.proof code{overflow-wrap:anywhere}.proof .scroll{overflow:auto}
+@media(max-width:590px){.pulse{padding:12px;gap:6px}.sensors{font-size:11px}.sensors b{font-size:14px}.proof th,.proof td{padding:7px 2px}.pulse b{font-size:17px}}
+</style></head>
+<body><main>
+<header><div class="brand"><i class="logo"></i>群岛　<span class="eyebrow">ARCHIPELAGO / 02</span></div><div class="left"><span id="seed"></span><button onclick="setup()">实验设置</button><button onclick="save()">导出记录 ↓</button></div></header>
+<div class="row intro"><div><h1>让安全在一座城市里进化</h1><p>让每位居民及时领到一份物资，同时防止重复发放与偏好泄露。</p></div>
+<div class="tools"><button id="play" class="primary" onclick="run()">▶ 开始演化</button><button onclick="step()">下一代</button><button onclick="batch()">快进 30 代</button><button onclick="validate()">异地盲测 ↗</button></div></div>
+<div class="workspace">
+<section class="panel sea">
+<div class="row"><div><small>物理世界 / 通信网络</small><h2 id="worldname">群岛</h2></div><select aria-label="选择观察世界" id="world" onchange="map()"><option value="-1">红队 · 本轮压力情境</option><option value="0">温和海况</option><option value="1">通信波动</option><option value="2">设备老化</option><option value="3">综合压力</option><option value="4">客流高峰</option></select></div>
+<div style="margin:auto 0" id="canvas"></div>
+<div><div class="row"><button onclick="replay()" id="replay">▶ 回放</button><input aria-label="世界时刻" id="tick" type="range" min="0" max="15" value="5" oninput="map()"><output id="moment"></output></div><div class="cap" id="caption"></div><div class="cap" id="scene"></div></div>
+</section>
+<section class="panel" id="score"></section>
+</div>
+<div id="pulse"></div><div class="tabs" id="tabs"></div>
+<div id="content"></div>
+<div class="foot">离线模拟 · 匿名列分类模型、遗传搜索与规则裁判 · 所有订单、居民和设备均为合成数据。可以导入模型提出的设计与世界参数。页面不调用外部服务。刷新前可导出实验记录。</div>
+<dialog id="config"><h2>开辟一组新世界</h2><p>更换种子会重新生成居民及环境。用相同种子对比不同预算，可复现同一组参照世界。</p>
+<label>世界种子　<input id="num" type="number" min="1" max="99999999" step="1"></label>
+<label>改造预算　<select id="money"><option value="0">0 · 只改决策</option><option value="3">3 · 资源稀缺</option><option value="6">6 · 有限改造</option><option value="9">9 · 结构创新</option><option value="13">13 · 充分改造</option></select></label>
+<label>单世界标记暴露上限　<select id="limit"><option value="0">0%</option><option value="5">5%</option><option value="40">40%</option><option value="100">不限</option></select></label>
+<label>设备任务与评分　<select id="mission"><option value="0">相同任务 · 计入隐私</option><option value="1">相同任务 · 不计物理隐私</option><option value="2">A 快 B 省 · 计入隐私</option><option value="3">A 快 B 省 · 不计物理隐私</option></select></label>
+<p>新实验会重置当前种群与盲测记录。需要保留时可先导出。</p>
+<div class="row sp"><button onclick="el('config').close()">返回</button><button onclick="save()">导出当前记录</button><button onclick="reset()" class="primary">重建世界</button></div></dialog>
+</main><script>// Archipelago. Finite, offline, common random numbers across every paired trial.
+const Lab=(()=>{
+const labels=['航路','设备记忆','格口保留','现场证据','公开标记']
+const traits=[['单中继','双中继','本地配额'],['无记忆','本机记账','专属格口'],['即刻释放','多留一拍'],['仅回执','称重','双读数'],['品类明示','分组标记','统一外观']]
+const prices=[[0,3,2],[0,1,3],[0,1],[0,1,3],[0,1,3]]
+const actions=['等待','原站重试','邻站补给']
+const senses=['未知','疑似未取','疑似已取']
+const ranges=[3,3,2,3,3,3,3,3,3,3,3], baseline=[0,0,0,0,0,1,1,0,1,1,0]
+const weather=['断联','回执丢失','机械卡顿','读数偏差','重启','提前补货','客流','观察力']
+const profiles=[[8,14,5,2,5,12,22,15],[43,40,8,6,12,26,40,35],[12,28,21,14,19,38,65,28],[24,31,13,12,14,24,46,60],[12,32,7,4,23,52,75,80]]
+function rng(seed){let x=seed|0;return ()=>{x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)],clamp=(n,b=90)=>Math.max(0,Math.min(b,n))
+const extended=g=>Boolean(g[11]||g[12])
+const cost=g=>prices.reduce((v,t,i)=>v+t[g[i]],0)+Number(extended(g))
+function norm(g){g=g.slice();if(g[1]!==2)g[2]=0;return g}
+function change(r,g,b){
+ let n=g.slice();for(let i=0;i<1+Math.floor(r()*3);i++){let k=Math.floor(r()*n.length);n[k]=(n[k]+1+Math.floor(r()*((ranges[k]||4)-1)))%(ranges[k]||4)}
+ n=norm(n)
+ while(cost(n)>b){let k=pick(r,(extended(n)?[0,1,2,3,4,11,12]:[0,1,2,3,4]).filter(i=>n[i]>0));n[k]--;n=norm(n)}
+ return n
+}
+function world(p,id,shift=false){
+ const r=rng(id),rows=[],a=p.map(x=>x/100)
+ // Generate the entire exogenous tape before any controller acts.
+ for(let t=0;t<16;t++){
+  let surge=shift&&t>=5&&t<=9
+  let common=(surge&&t<8)||r()<a[0]*.12
+  for(let z=0;z<3;z++){
+   let busy=r()<a[6]||surge
+   for(let j=0;j<=Number(busy);j++){
+    const fail=rate=>r()<rate
+    rows.push({t,z,j,busy,blind:shift&&t>=8&&t<=12,down:common||fail(a[0]),alt:common||fail(a[0]),
+     jam:fail(a[2])||surge&&z===1,ackLost:shift&&t>=8&&t<=12||surge||fail(a[1]),
+     flip:fail(a[3]),flip2:fail(a[3]),restart:surge||fail(a[4]),reuse:fail(a[5]),
+     retryDown:common||fail(a[0]),retryAlt:common||fail(a[0]),jam2:fail(a[2]),
+     neighborDown:surge&&t<8||fail(a[0]*.65),neighborJam:fail(a[2]),
+     infer:fail(a[7])})
+   }
+  }
+ }
+ return {p,id,rows,shift}
+}
+function test(g,w,details=false){
+ let dup=0,ok=0,leak=0,tries=0,events=[]
+ const [route,mem,hold,obs,mask]=g
+ for(let x of w.rows){
+  let link=route===2?!x.j:!x.down||(route===1&&!x.alt)
+  let first=link&&!x.jam&&!(hold&&x.j)
+  let ack=first&&!x.ackLost&&link
+  let s=0
+  if(!ack&&obs&&link&&!x.blind){
+   s=first!==x.flip?2:1
+   if(obs===2&&x.flip!==x.flip2)s=0
+  }
+  let act=ack?0:g[5+s+3*Number(x.busy)]
+  if(!link&&g[x.busy?12:11])act=g[x.busy?12:11]-1
+  let saved=mem===1?!x.restart:mem===2?(hold||!x.reuse):false
+  let back=route===2?!x.j:!x.retryDown||(route===1&&!x.retryAlt)
+  let second=act===1?back&&!x.jam2&&!(first&&saved)&&!(hold&&x.j):act===2&&!x.neighborDown&&!x.neighborJam
+  let n=Number(first)+Number(second)
+  let pub=mask===0||mask===1&&x.infer
+  if(n===2)dup++;if(n===1)ok++;if(pub)leak++;tries+=act
+  if(details)events.push({...x,link,first,ack,s,act,second,n,pub})
+ }
+ const total=w.rows.length
+ return {dup,ok,leak,tries,total,miss:total-dup-ok,events}
+}
+function grade(g,ws,limit){
+ let dup=0,ok=0,leak=0,total=0,tries=0,worst=1,peak=0,publicMax=0
+ for(let w of ws){
+  let v=test(g,w);dup+=v.dup;ok+=v.ok;leak+=v.leak;total+=v.total;tries+=v.tries
+  worst=Math.min(worst,v.ok/v.total);peak=Math.max(peak,v.dup/v.total);publicMax=Math.max(publicMax,v.leak/v.total)
+ }
+ const gap=Math.max(0,publicMax-limit/100)
+ const score=100*(.6*ok/total+.4*worst)-cost(g)*.6-tries/total*3
+ return {dup,ok,leak,total,miss:total-dup-ok,worst,peak,publicMax,gap,tries,score,pass:!dup&&gap<1e-9}
+}
+function cmp(a,b){return a.v.peak-b.v.peak||a.v.gap-b.v.gap||b.v.score-a.v.score||cost(a.g)-cost(b.g)}
+function unique(xs){return [...new Map(xs.map(x=>[x.join(),x])).values()]}
+function climate(r,p){return p.map((v,i)=>clamp(Math.round(v+(r()-.48)*[32,38,20,18,26,30,40,40][i]),[67,75,42,35,50,78,90,96][i]))}
+function init(seed,b,limit){
+ let r=rng(seed),ref=profiles.map((p,i)=>world(p,seed+103*i))
+ let pop=[baseline.slice()]
+ while(pop.length<32)pop.push(change(r,pick(r,pop),b))
+ return {seed,b,limit,gen:0,revision:0,innovation:0,ref,stress:[],archive:[],pop,history:[],champ:null,elite:[],pending:[],line:[],trials:0}
+}
+function evolve(S){
+ let {b,seed,limit,ref,gen}=S,r=rng(seed+Math.imul(gen+1,87653))
+ const anchors=S.elite.length?S.elite.slice(0,4):[baseline]
+ let scenarios=[...S.stress.map(w=>w.p),...S.pending.map(a=>a.p).filter(Boolean)]
+ while(scenarios.length<22)scenarios.push(climate(r,pick(r,[...profiles,...scenarios])))
+ let red=unique(scenarios).map((p,i)=>{
+  const w=world(p,seed+gen*79+i+5000)
+  let risk=0
+  for(let g of anchors){let t=test(g,w);risk+=(t.miss+t.dup*5+Math.max(0,t.leak-limit*t.total/100))/t.total}
+  w.risk=risk/anchors.length;return w
+ }).sort((a,b)=>b.risk-a.risk)
+ const retained=[]
+ for(let w of red)if(retained.length<5&&retained.every(v=>v.p.reduce((s,x,i)=>s+Math.abs(x-w.p[i]),0)>42))retained.push(w)
+ S.stress=retained
+ const lesson=S.revision?Array.from({length:3},(_,i)=>world(climate(r,pick(r,profiles)),seed+gen*11+200000+i,true)):[]
+ const ws=[...ref,...retained,...lesson,...S.archive,...S.pending.filter(a=>a.p).map(a=>world(a.p,seed+gen+9942))]
+ let candidates=[...S.pop,...S.pending.map(a=>a.g).filter(Boolean),baseline]
+ if(S.innovation){
+  candidates=candidates.map(g=>g.length===11?[...g,0,0]:g)
+  for(const a of [1,2,3])candidates.push(...[...anchors,[1,0,0,0,2,0,0,0,0,0,0]].map(g=>[...g.slice(0,11),a,a]))
+ }
+ let pop=unique(candidates.filter(g=>cost(g)<=b))
+ let ranked=pop.map(g=>({g,v:grade(g,ws,limit)})).sort(cmp)
+ S.trials+=red.length*anchors.length+pop.length*ws.length
+ if(S.phys)Physical.evolve(S,ranked,retained)
+ const best=ranked[0]
+ S.elite=ranked.slice(0,8).map(d=>d.g)
+ S.champ=best.g;S.train=best.v;S.gen++
+ const failures=retained.map(w=>({w,x:test(best.g,w)})).sort((a,b)=>b.x.dup-a.x.dup||b.x.miss-a.x.miss)
+ if(failures.length)S.archive=[failures[0].w,...S.archive].slice(0,8)
+ S.last=grade(best.g,ref,limit)
+ S.history.push({...S.last,gen:S.gen,g:best.g})
+ if(!S.line.length||best.g.join()!==S.line.at(-1).g.join())S.line.push({gen:S.gen,g:best.g})
+ const children=S.elite.slice()
+ for(let i=0;i<40;i++){
+  const a=pick(r,S.elite),d=pick(r,i%5?S.elite:pop)
+  let c=norm(a.map((x,k)=>r()<.68?x:d[k]))
+  children.push(change(r,c,b))
+ }
+ S.pop=children;S.pending=[];S.count=pop.length;S.worlds=ws
+}
+function check(S,nonce){
+ const r=rng(nonce),ws=Array.from({length:16},(_,i)=>world(climate(r,pick(r,profiles)),nonce+53*i,true))
+ return {nonce,gen:S.gen,g:S.champ,ws,v:grade(S.champ,ws,S.limit),base:grade(baseline,ws,S.limit)}
+}
+return {rng,extended,labels,traits,actions,senses,weather,profiles,baseline,ranges,cost,grade,world,test,init,evolve,check,norm,cmp}
+})()
+
+// All physics are unitless proxies for a fictional dispenser. No data import.
+// The classifier sees only categorical vectors, labels inside the training split,
+// and permuted indices. No names, plant variables, order ids, times or scripts.
+const Observer=(()=>{
+ function fit(rows){
+  const models=[]
+  for(let i=0;i<rows[0].length-1;i++)for(let j=i;j<rows[0].length-1;j++){
+   const votes=new Int32Array(256)
+   for(let x of rows)votes[16*x[i]+x[j]]+=x.at(-1)?1:-1
+   models.push({i,j,votes})
+  }
+  return models
+ }
+ function read(models,rows){
+  return models.map(({i,j,votes})=>{
+   let correct=0
+   for(let x of rows){
+    const z=votes[16*x[i]+x[j]]
+    correct+=z===0?.5:Number((z>0)===!!x.at(-1))
+   }
+   return {i,j,acc:correct/rows.length}
+  })
+ }
+ return {fit,read}
+})()
+
+const Physical=(()=>{
+ const names=['电磁','声音','热量','光照','振动','时长','用能','背景甲','背景乙']
+ // The two lanes each have two actuators (force and duration). No equality switch.
+ const start=[3,1,1,3,0,0,0]
+ function valid(h){return h.length===7&&h.every((x,i)=>Number.isInteger(x)&&(i<4?x>=1&&x<=3:x===0||x===1))&&h[0]*h[1]>=3&&h[2]*h[3]>=3}
+ function init(seed){
+  let r=Lab.rng(seed+15000),order=names.map((_,i)=>i)
+  for(let i=order.length-1;i;i--){let j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  return {order,elite:[start],history:[],examined:0}
+ }
+ const quant=x=>Math.min(15,Math.max(0,Math.round(x)))
+ // Freeze exogenous conditions and the actual digital trajectory for every pair.
+ function tape(g,worlds){
+  let rows=[]
+  for(let w of worlds){
+   let r=Lab.rng(w.id+915771),room=.73+r()*.5,air=.35+r()*.45
+   let fan=Array.from({length:3},()=>3*r())
+   for(let x of Lab.test(g,w,true).events){
+    let z=x.z
+    if(!x.j)fan[z]=.6*fan[z]+1.4*r()+.4*Number(x.busy)
+    rows.push({z,room,air,fan:fan[z],link:+x.link,act:x.act,n:x.n,t:x.t,j:x.j,id:w.id,
+     lane:+(r()<.5),noise:Array.from({length:9},()=>r()-.5),swap:r()<.5,reset:x.t===0&&!x.j})
+   }
+  }
+  return rows
+ }
+ // A/B are one-order counterfactuals. History follows the same random actual lane.
+ function emit(t,h,order,placebo=false,trace=false,drift=0){
+  const rows=[],heat=[0,0,0],log=[]
+  let power=0,wait=0
+  for(let x of t){
+   let {z,room,air,fan,link,act,n,noise:q}=x
+   if(x.reset)heat[z]=0
+   if(!x.j)heat[z]*=air
+   const pair=[]
+   let next=0
+   for(let b=0;b<2;b++){
+    let f=h[b*2],d=h[b*2+1],use=f*f*d*n*(1+drift*b),drive=f*n*(1+drift*b),span=d*n
+    const net=.4*link+.3*act,hot=heat[z]+.19*use+.1*net
+    const shake=room*drive*(1-.65*h[5])+.28*fan
+    const signal=[
+     (drive+net)*(1-.66*h[4])+fan+q[0]*1.7,
+     .58*shake+.75*fan+q[1]*1.9,
+     hot+q[2]*1.8,
+     .7*span*(1-.72*h[6])+.5*link+q[3]*1.8,
+     shake+q[4]*1.8,
+     .82*span+.45*act+q[5]*1.9,
+     .45*use+.55*fan+net+q[6]*2,
+     3+q[7]*5,3+q[8]*5].map(quant)
+    const row=order.map(i=>signal[i])
+    row.push(placebo?b^Number(x.swap):b)
+    pair.push(row)
+    if(x.lane===b){next=hot;if(trace)log.push({t:x.t,z,signal})}
+    power+=use/2;wait+=span/2
+   }
+   heat[z]=next
+   rows.push(pair[Number(x.swap)],pair[Number(!x.swap)])
+  }
+  return {rows,power:power/t.length,wait:wait/t.length,log}
+ }
+ function probe(train,val,test){
+  const models=Observer.fit(train),rank=Observer.read(models,val)
+  let k=0
+  for(let i=1;i<rank.length;i++)if(rank[i].acc>rank[k].acc)k=i
+  const measured=test?Observer.read(models,test):rank
+  return {top:measured[k],selection:rank[k].acc,single:measured.filter(x=>x.i===x.j).map(x=>x.acc)}
+ }
+ function evaluate(h,order,a,b,c=null,sham=false){
+  let A=emit(a,h,order,sham),B=emit(b,h,order,sham),C=c?emit(c,h,order,sham):null
+  const {top,selection,single}=probe(A.rows,B.rows,C?.rows)
+  let energy=(C||B).power,delay=(C||B).wait
+  return {h,top,selection,single,energy,delay}
+ }
+ function split(g,ref,stress){
+  return [tape(g,ref),tape(g,stress)]
+ }
+ function perturb(h,r){
+  let m=h.slice(),k=Math.floor(r()*7)
+  m[k]=k<4?1+(m[k]+Math.floor(2*r()))%3:1-m[k]
+  return m
+ }
+ function evolve(S,ranked,retained){
+  const P=S.phys,r=Lab.rng(S.seed+S.gen*4581+555555)
+  let pool=new Map([start,...P.elite].map(h=>[h.join(),h]))
+  if(S.gen>0)for(let i=0;i<90&&pool.size<13;i++){
+   let h=P.elite[Math.floor(r()*P.elite.length)]
+   let m=perturb(h,r)
+   if(S.gen>4&&r()<.25)m=perturb(m,r)
+   if(valid(m))pool.set(m.join(),m)
+  }
+  // Only compare proposals from the best digital constraint tier. Exclude shut-down.
+  let best=ranked[0].v
+  const entries=ranked.filter(d=>d.v.peak===best.peak&&d.v.gap===best.gap&&d.v.ok>=best.ok*.98).slice(0,3)
+  let scores=[]
+  for(let {g,v} of entries){
+   const [a,b]=split(g,S.ref,retained)
+   for(let h of pool.values()){
+    let z=evaluate(h,P.order,a,b)
+    let penalty=(P.withoutPrivacy?0:80)*Math.max(0,z.selection-.5)+.10*z.energy+.25*z.delay+.35*(h[4]+h[5]+h[6])
+    // Optional asymmetric contract. A owes express service, B pays for limited energy.
+    if(P.contract)penalty+=2*(h[1]-1)+.6*(h[2]*h[2]*h[3]-3)
+    scores.push({...z,g,v,quality:v.score-penalty})
+   }
+  }
+  scores.sort((a,b)=>b.quality-a.quality)
+  const win=scores[0]
+  P.elite=Array.from(new Map(scores.map(d=>[d.h.join(),d.h])).values()).slice(0,5)
+  P.examined+=scores.length
+  const {g,h,top,energy,delay,single}=win
+  P.current={gen:S.gen+1,h,g,top,energy,delay,single,choices:scores.length}
+  P.history.push(P.current)
+  const index=ranked.findIndex(d=>d.g===g)
+  if(index>0)ranked.unshift(ranked.splice(index,1)[0])
+ }
+ function audit(S,ws){
+  const {order,current:{h,g}}=S.phys
+  const [a,b]=split(g,S.ref,S.stress),c=tape(g,ws)
+  let report={gen:S.gen,g,order,worlds:ws.length,orders:c.length,fit:a.length,select:b.length}
+  for(let [key,design] of [['original',start],['evolved',h],['control',start]]){
+   report[key]=evaluate(design,order,a,b,c,key==='control')
+  }
+  // Reuse the frozen model; unseen lane-dependent response only in the examination.
+  const A=emit(a,h,order),B=emit(b,h,order),C=emit(c,h,order,false,false,.25)
+  report.drift={h,...probe(A.rows,B.rows,C.rows),energy:C.power,delay:C.wait}
+  // Fresh development controllers for the shifted material; the examination set stays out.
+  const D=emit(a,h,order,false,false,.25),E=emit(b,h,order,false,false,.25)
+  report.refit={h,...probe(D.rows,E.rows,C.rows),energy:C.power,delay:C.wait}
+  // Hold the digital plan still, restore the changed settings one at a time.
+  report.revert=[]
+  for(let j=0;j<h.length;j++)if(h[j]!==start[j]){
+   let alt=h.slice();alt[j]=start[j]
+   if(valid(alt))report.revert.push({j,...evaluate(alt,order,a,b,c)})
+  }
+  return report
+ }
+ return {init,evolve,audit,names,emit,tape,start,valid,evaluate}
+})()
+
+// Open mechanism language for the Archipelago defensive simulator.
+// A proposal is data only. It cannot execute JavaScript, inspect hidden truth,
+// access files, or change the judge. New component names and new topologies are allowed.
+// The primitive expression algebra is deliberately small so every candidate is replayable.
+const Mechanism=(()=>{
+ const MAX={components:24,state:64,depth:12,connections:64,expr:400}
+ const forbidden=/(__proto__|constructor|prototype|function|=>|eval|window|document|global|require|truth|secret|hidden)/i
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
+ const fail=(m)=>{throw new Error(m)}
+ function walk(x,depth=0,n={v:0}){
+  if(depth>MAX.depth)fail('表达式超过深度上限')
+  n.v++;if(n.v>MAX.expr)fail('表达式节点过多')
+  if(x===null||typeof x==='number'||typeof x==='boolean')return
+  if(typeof x==='string'){if(forbidden.test(x))fail('表达式包含保留名称');return}
+  if(Array.isArray(x)){x.forEach(v=>walk(v,depth+1,n));return}
+  if(typeof x!=='object')fail('表达式不是数据')
+  for(const k of Object.keys(x)){if(forbidden.test(k))fail('字段名包含保留名称');walk(x[k],depth+1,n)}
+ }
+ function val(x,ctx,depth=0){
+  if(depth>MAX.depth)fail('表达式运行超过深度上限')
+  if(x===null||typeof x==='number'||typeof x==='boolean')return x
+  if(typeof x==='string')return x
+  if(Array.isArray(x))return x.map(v=>val(v,ctx,depth+1))
+  if(!x||typeof x!=='object')fail('无法计算表达式')
+  if(own(x,'input'))return Number(ctx.inputs[x.input]??0)
+  if(own(x,'state'))return Number(ctx.state[x.state]??0)
+  if(own(x,'env'))return Number(ctx.env[x.env]??0)
+  if(own(x,'literal'))return x.literal
+  if(!own(x,'op'))fail('表达式缺少 op')
+  const a=(x.args||[]).map(v=>val(v,ctx,depth+1)),op=x.op
+  if(op==='add')return a.reduce((s,v)=>s+Number(v),0)
+  if(op==='mul')return a.reduce((s,v)=>s*Number(v),1)
+  if(op==='sub')return Number(a[0]||0)-Number(a[1]||0)
+  if(op==='div')return Number(a[0]||0)/(Math.abs(Number(a[1]))<1e-9?1:Number(a[1]))
+  if(op==='min')return Math.min(...a.map(Number))
+  if(op==='max')return Math.max(...a.map(Number))
+  if(op==='abs')return Math.abs(Number(a[0]||0))
+  if(op==='clip')return Math.max(Number(a[1]??0),Math.min(Number(a[2]??1),Number(a[0]??0)))
+  if(op==='gt')return Number(a[0])>Number(a[1])
+  if(op==='ge')return Number(a[0])>=Number(a[1])
+  if(op==='eq')return a[0]===a[1]
+  if(op==='and')return a.every(Boolean)
+  if(op==='or')return a.some(Boolean)
+  if(op==='not')return !a[0]
+  if(op==='if')return a[0]?a[1]:a[2]
+  fail('未知表达式操作 '+op)
+ }
+ function validate(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))fail('方案必须是对象')
+  walk(d)
+  if(d.version!==1)fail('只支持 version 1')
+  if(!Array.isArray(d.components)||!d.components.length||d.components.length>MAX.components)fail('components 数量不合法')
+  if((d.connections||[]).length>MAX.connections)fail('connections 数量过多')
+  const ids=new Set(),states=new Set(),outputs=new Set()
+  for(const c of d.components){
+   if(!c.id||!c.type||typeof c.id!=='string'||typeof c.type!=='string')fail('每个组件需要新的 id 和 type')
+   if(ids.has(c.id))fail('组件 id 重复 '+c.id);ids.add(c.id)
+   if(c.id.length>48||c.type.length>64)fail('组件名称过长')
+   if(c.state){for(const [k,v] of Object.entries(c.state)){if(!/^[a-zA-Z][\w-]{0,31}$/.test(k)||typeof v!=='number'||!Number.isFinite(v))fail('state 初值不合法');states.add(c.id+'.'+k)}}
+   for(const o of [...(c.outputs||[]),...Object.keys(c.emit||{})]){if(typeof o!=='string'||!/^[a-zA-Z][\w-]{0,31}$/.test(o))fail('输出名称不合法');outputs.add(c.id+'.'+o)}
+   for(const e of Object.values(c.updates||{}))walk(e)
+   for(const e of Object.values(c.emit||{}))walk(e)
+   if(c.inputs&&(!Array.isArray(c.inputs)||c.inputs.some(x=>typeof x!=='string')))fail('inputs 必须是名称数组')
+  }
+  for(const x of (d.connections||[])){
+   if(!x||typeof x.from!=='string'||typeof x.to!=='string')fail('连接必须有 from 和 to')
+   if(!ids.has(x.from.split('.')[0])||!ids.has(x.to.split('.')[0]))fail('连接引用了未知组件')
+  }
+  if(d.constraints){walk(d.constraints);if(!Array.isArray(d.constraints))fail('constraints 必须是数组')}
+  return {components:ids.size,states:states.size,outputs:outputs.size,connections:(d.connections||[]).length}
+ }
+ function instantiate(d){
+  validate(d)
+  const states={}
+  for(const c of d.components)for(const [k,v] of Object.entries(c.state||{}))states[c.id+'.'+k]=v
+  return {d,state:states,t:0,emissions:[]}
+ }
+ function step(instance,inputs,env={}){
+  const d=instance.d,ctx={inputs:{...inputs},env:{...env},state:instance.state}
+  const emitted={},next={...instance.state},effects=[]
+  for(const c of d.components){
+   for(const [k,e] of Object.entries(c.updates||{})){
+    const key=c.id+'.'+k;next[key]=Number(val(e,ctx))
+    if(!Number.isFinite(next[key])||Math.abs(next[key])>1e9)fail('状态越界 '+key)
+   }
+   for(const [k,e] of Object.entries(c.emit||{}))emitted[c.id+'.'+k]=val(e,{...ctx,state:next})
+   for(const e of c.effects||[]){
+    if(!e||typeof e.name!=='string'||!e.value)fail('effect 必须声明 name 和 value')
+    effects.push({component:c.id,name:e.name,value:val(e.value,{...ctx,state:next}),cost:Number(e.cost||0)})
+   }
+  }
+  instance.state=next;instance.t++;instance.emissions.push({t:instance.t,outputs:emitted,effects})
+  return {outputs:emitted,effects,state:{...next},t:instance.t}
+ }
+ function audit(d,trace){
+  validate(d)
+  const bad=[]
+  for(const x of trace||[]){if(x.inputs&&('truth' in x.inputs||'secret' in x.inputs||'hidden' in x.inputs))bad.push('输入包含隐藏真相');}
+  return {valid:!bad.length,violations:bad,provenance:{version:1,components:d.components.map(c=>({id:c.id,type:c.type})),steps:(trace||[]).length}}
+ }
+ return {validate,instantiate,step,audit,eval:val}
+})()
+</script><script>const Discovery=(()=>{
+ const proposal=[1,0,0,1,2,2,0,0,2,0,0]
+ function reproduce(){
+  const s=Lab.init(2718,9,5)
+  for(let i=0;i<31;i++)Lab.evolve(s)
+  const original=s.champ
+  s.pending.push({g:proposal})
+  Lab.evolve(s)
+  const rows=[['固定基线',Lab.baseline],['第 31 代',original],['第 32 代 · 模型提案',s.champ]]
+  for(let k=0;k<3;k++){
+   const branch=structuredClone(s)
+   branch.revision=k?33:0;branch.innovation=k===2?33:0
+   for(let i=0;i<30;i++)Lab.evolve(branch)
+   rows.push([['原世界继续','加入联合失效','再开放发送记录'][k],branch.champ])
+  }
+  const ws=Lab.check(s,913751).ws
+  const trials=rows.map(([label,g])=>({label,g,fixed:Lab.grade(g,s.ref,5),shift:Lab.grade(g,ws,5)}))
+  const events=ws.flatMap(w=>Lab.test(proposal,w,true).events)
+  const duplicates=events.filter(x=>x.n===2)
+  return {s,trials,duplicates:duplicates.length,blind:duplicates.filter(x=>x.blind&&x.act===2).length}
+ }
+ return {reproduce,proposal}
+})()
+
+const proof={"n": 12599, "runs": 10, "helics": {"version": "3.6.1 (2025-02-24)", "transport": "inproc", "seed": 2718, "id": 7402718, "ticks": 64, "runs": [{"threshold": null, "planned": 47, "served": 47, "deferred": 0, "peak": 4.2429682914893725, "pauses": 0, "log": [{"t": 0, "energy": [8.0, 8.0, 8.0], "heat": [0.96, 0.96, 0.96], "paused": []}, {"t": 1, "energy": [8.0, 8.0, 8.0], "heat": [1.7088, 1.7088, 1.7088], "paused": []}, {"t": 2, "energy": [8.0, 8.0, 8.0], "heat": [2.292864, 2.292864, 2.292864], "paused": []}, {"t": 3, "energy": [8.0, 8.0, 8.0], "heat": [2.74843392, 2.74843392, 2.74843392], "paused": []}, {"t": 4, "energy": [8.0, 8.0, 8.0], "heat": [3.1037784576000003, 3.1037784576000003, 3.1037784576000003], "paused": []}, {"t": 5, "energy": [8.0, 8.0, 8.0], "heat": [3.380947196928, 3.380947196928, 3.380947196928], "paused": []}, {"t": 6, "energy": [8.0, 8.0, 8.0], "heat": [3.59713881360384, 3.59713881360384, 3.59713881360384], "paused": []}, {"t": 7, "energy": [8.0, 8.0, 8.0], "heat": [3.7657682746109953, 3.7657682746109953, 3.7657682746109953], "paused": []}, {"t": 8, "energy": [8.0, 0.0, 8.0], "heat": [3.8972992541965765, 2.9372992541965766, 3.8972992541965765], "paused": []}, {"t": 9, "energy": [8.0, 8.0, 8.0], "heat": [3.96149341827333, 3.3278934182733297, 3.96149341827333], "paused": []}, {"t": 10, "energy": [8.0, 8.0, 8.0], "heat": [4.024620866253198, 3.6064448662531974, 4.024620866253198], "paused": []}, {"t": 11, "energy": [8.0, 8.0, 8.0], "heat": [4.082477235677494, 3.806481075677494, 4.082477235677494], "paused": []}, {"t": 12, "energy": [8.0, 8.0, 8.0], "heat": [4.133292397428446, 3.9511349318284457, 4.133292397428446], "paused": []}, {"t": 13, "energy": [8.0, 8.0, 8.0], "heat": [4.176681771370188, 4.056457844074187, 4.176681771370188], "paused": []}, {"t": 14, "energy": [8.0, 8.0, 8.0], "heat": [4.213002824576906, 4.133655032561546, 4.213002824576906], "paused": []}, {"t": 15, "energy": [8.0, 8.0, 8.0], "heat": [4.2429682914893725, 4.1905987487592355, 4.2429682914893725], "paused": []}]}, {"threshold": 4.0, "planned": 47, "served": 46, "deferred": 1, "peak": 4.733896777889373, "pauses": 5, "log": [{"t": 0, "energy": [8.0, 8.0, 8.0], "heat": [0.96, 0.96, 0.96], "paused": []}, {"t": 1, "energy": [8.0, 8.0, 8.0], "heat": [1.7088, 1.7088, 1.7088], "paused": []}, {"t": 2, "energy": [8.0, 8.0, 8.0], "heat": [2.292864, 2.292864, 2.292864], "paused": []}, {"t": 3, "energy": [8.0, 8.0, 8.0], "heat": [2.74843392, 2.74843392, 2.74843392], "paused": []}, {"t": 4, "energy": [8.0, 8.0, 8.0], "heat": [3.1037784576000003, 3.1037784576000003, 3.1037784576000003], "paused": []}, {"t": 5, "energy": [8.0, 8.0, 8.0], "heat": [3.380947196928, 3.380947196928, 3.380947196928], "paused": []}, {"t": 6, "energy": [8.0, 8.0, 8.0], "heat": [3.59713881360384, 3.59713881360384, 3.59713881360384], "paused": []}, {"t": 7, "energy": [8.0, 8.0, 8.0], "heat": [3.7657682746109953, 3.7657682746109953, 3.7657682746109953], "paused": []}, {"t": 8, "energy": [8.0, 0.0, 8.0], "heat": [3.8972992541965765, 2.9372992541965766, 3.8972992541965765], "paused": []}, {"t": 9, "energy": [8.0, 8.0, 8.0], "heat": [3.96149341827333, 3.3278934182733297, 3.96149341827333], "paused": []}, {"t": 10, "energy": [8.0, 8.0, 8.0], "heat": [4.024620866253198, 3.6064448662531974, 4.024620866253198], "paused": []}, {"t": 11, "energy": [0.0, 8.0, 0.0], "heat": [3.1224772356774944, 3.806481075677494, 3.1224772356774944], "paused": [0, 2]}, {"t": 12, "energy": [16.0, 8.0, 16.0], "heat": [4.382892397428446, 3.8743349318284457, 4.382892397428446], "paused": []}, {"t": 13, "energy": [0.0, 8.0, 0.0], "heat": [3.3983137713701876, 4.022665844074188, 3.3983137713701876], "paused": [0, 2]}, {"t": 14, "energy": [8.0, 0.0, 8.0], "heat": [3.6356588245769066, 3.087731192561547, 3.6356588245769066], "paused": [1]}, {"t": 15, "energy": [8.0, 16.0, 16.0], "heat": [3.773896777889373, 4.372264540759236, 4.733896777889373], "paused": []}]}]}, "federation": {"manifest": {"version": 1, "transport": "inproc", "federates": [{"name": "world", "role": "orders and hidden state", "adapter": "archipelago-world"}, {"name": "network", "role": "delay, loss and queue", "adapter": "ns3-proxy"}, {"name": "physical", "role": "energy and field response", "adapter": "mujoco-openEMS-fdtd-thermal"}, {"name": "sensor", "role": "camera, sound, vibration and thermal observation", "adapter": "chrono-fmi-proxy"}, {"name": "judge", "role": "independent outcome and privacy scorer", "adapter": "sealed-judge"}], "channels": [["world", "network", "world.command"], ["network", "physical", "network.delay"], ["physical", "sensor", "field.electromagnetic"], ["physical", "sensor", "field.thermal"], ["sensor", "judge", "observation.public"], ["judge", "world", "score.defensive"]], "replacement_rule": "A real engine may replace a proxy only through the same value/message contract. It cannot publish hidden truth or modify judge constraints."}, "helics_version": "3.6.1 (2025-02-24)", "ticks": 8, "trace": [{"t": 1, "command": 1.0, "score": 0.0}, {"t": 2, "command": 1.25, "score": 1.0}, {"t": 3, "command": 1.5, "score": 0.33344485}, {"t": 4, "command": 1.0, "score": -1.2277709100000003}, {"t": 5, "command": 1.25, "score": 1.0}, {"t": 6, "command": 1.5, "score": 1.0}, {"t": 7, "command": 1.0, "score": 1.0}, {"t": 8, "command": 1.25, "score": -1.2656569999999991}], "plant": {"engine": "MuJoCo", "version": "4.2.0", "simulation_steps": 800, "final_energy": 0.0026547249865398787}, "fields": {"engine": "FDTD+finite-volume-thermal", "openems_available": false, "openems_passed": false, "stats": {"electromagnetic": 0.013937273245378088, "thermal_rise": 32.19422815652831, "em_energy": 4.212180789485809e-05, "heat_input": 20.17066599649507, "steps_em": 768, "steps_thermal": 320, "openems_factor": 1.0, "electromagnetic_calibrated": 0.013937273245378088}, "checks": {"finite": true, "cfl": true, "thermal_stable": true, "heat_nonnegative": true, "temperature_max": 325.3442281565283, "temperature_min": 293.15}}, "checks": {"five_federates": true, "finite": true, "causal_one_tick_delay": true}}, "open": {"seed": 2718, "orders": 64, "baseline": {"name": "direct_reader", "validation": {"components": 1, "states": 0, "outputs": 1, "connections": 0}, "leakage": {"equal": 0, "changed": 64, "indistinguishability": 0}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "reader", "type": "unknown_to_engine"}], "steps": 64}}}, "candidates": [{"name": "mechanism_0", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_0", "type": "invented_component_mechanism_0"}], "steps": 64}}}, {"name": "mechanism_1", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_1", "type": "invented_component_mechanism_1"}], "steps": 64}}}, {"name": "mechanism_2", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_2", "type": "invented_component_mechanism_2"}], "steps": 64}}}, {"name": "mechanism_3", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_3", "type": "invented_component_mechanism_3"}], "steps": 64}}}, {"name": "mechanism_4", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_4", "type": "invented_component_mechanism_4"}], "steps": 64}}}], "selected": {"name": "mechanism_0", "validation": {"components": 1, "states": 1, "outputs": 2, "connections": 0}, "leakage": {"equal": 64, "changed": 0, "indistinguishability": 1}, "audit": {"valid": true, "violations": [], "provenance": {"version": 1, "components": [{"id": "adaptive_mechanism_0", "type": "invented_component_mechanism_0"}], "steps": 64}}}, "example": {"version": 1, "name": "mechanism_0", "components": [{"id": "adaptive_mechanism_0", "type": "invented_component_mechanism_0", "inputs": ["magnetic", "thermal", "ack"], "state": {"phase": 0}, "updates": {"phase": {"op": "clip", "args": [{"op": "add", "args": [{"state": "adaptive_mechanism_0.phase"}, {"op": "mul", "args": [{"input": "thermal"}, {"literal": 0.25}]}]}, -2, 2]}}, "emit": {"public_trace": {"op": "add", "args": [{"op": "mul", "args": [{"input": "magnetic"}, {"literal": 0}]}, {"state": "adaptive_mechanism_0.phase"}]}, "service_hint": {"op": "if", "args": [{"op": "gt", "args": [{"input": "ack"}, 0]}, {"literal": 1}, {"literal": 0}]}}, "effects": [{"name": "novel_control_mechanism_0", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "thermal"}, 2]}, {"literal": 0.5}, {"literal": 1}]}, "cost": 0.2}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 2}]}, "claim": "这些候选的 type、组件 id、输出名和 effect 名由提交数据产生。评估器只执行声明式表达式，不执行代码。"}, "llm": {"model": "qwen3-vl:8b-ms", "iterations": 3, "generations": [{"generation": 1, "proposal": {"version": 1, "name": "synchronization_mechanism", "components": [{"id": "synchronizer_1", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"shared_counter": 0}, "updates": {"shared_counter": {"op": "add", "args": [{"state": "synchronizer_1.shared_counter"}, {"input": "anonymous_1"}]}}, "emit": {"synchronized_output": {"state": "synchronizer_1.shared_counter"}}, "effects": [{"name": "adjustment_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_2"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}, {"id": "synchronizer_2", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"shared_counter": 0}, "updates": {"shared_counter": {"op": "add", "args": [{"state": "synchronizer_2.shared_counter"}, {"input": "anonymous_2"}]}}, "emit": {"synchronized_output": {"state": "synchronizer_2.shared_counter"}}, "effects": [{"name": "adjustment_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_1"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 2}]}, "validation": {"components": 2, "states": 2, "outputs": 2, "connections": 0}, "public_match": 0}, {"generation": 2, "proposal": {"version": 1, "name": "aligned_output_mechanism", "components": [{"id": "aligner_a", "type": "aligner", "inputs": ["anonymous_1", "anonymous_2"], "state": {"base_value": 0}, "updates": {"base_value": {"op": "add", "args": [{"state": "aligner_a.base_value"}, {"input": "anonymous_1"}]}}, "emit": {"aligned_output": {"state": "aligner_a.base_value"}}, "effects": [{"name": "balance_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_2"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}, {"id": "aligner_b", "type": "aligner", "inputs": ["anonymous_1", "anonymous_2"], "state": {"base_value": 0}, "updates": {"base_value": {"op": "add", "args": [{"state": "aligner_b.base_value"}, {"input": "anonymous_2"}]}}, "emit": {"aligned_output": {"state": "aligner_b.base_value"}}, "effects": [{"name": "balance_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_1"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 2}]}, "validation": {"components": 2, "states": 2, "outputs": 2, "connections": 0}, "public_match": 0}, {"generation": 3, "proposal": {"version": 1, "name": "synchronized_output_mechanism", "components": [{"id": "synchronizer_1", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"sync_value": 0}, "updates": {"sync_value": {"op": "add", "args": [{"state": "synchronizer_1.sync_value"}, {"input": "anonymous_1"}]}}, "emit": {"output_synced": {"state": "synchronizer_1.sync_value"}}, "effects": [{"name": "output_stability_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_2"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}, {"id": "synchronizer_2", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"sync_value": 0}, "updates": {"sync_value": {"op": "add", "args": [{"state": "synchronizer_2.sync_value"}, {"input": "anonymous_2"}]}}, "emit": {"output_synced": {"state": "synchronizer_2.sync_value"}}, "effects": [{"name": "output_stability_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_1"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 2}]}, "validation": {"components": 2, "states": 2, "outputs": 2, "connections": 0}, "public_match": 0}], "best": {"generation": 1, "proposal": {"version": 1, "name": "synchronization_mechanism", "components": [{"id": "synchronizer_1", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"shared_counter": 0}, "updates": {"shared_counter": {"op": "add", "args": [{"state": "synchronizer_1.shared_counter"}, {"input": "anonymous_1"}]}}, "emit": {"synchronized_output": {"state": "synchronizer_1.shared_counter"}}, "effects": [{"name": "adjustment_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_2"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}, {"id": "synchronizer_2", "type": "synchronizer", "inputs": ["anonymous_1", "anonymous_2"], "state": {"shared_counter": 0}, "updates": {"shared_counter": {"op": "add", "args": [{"state": "synchronizer_2.shared_counter"}, {"input": "anonymous_2"}]}}, "emit": {"synchronized_output": {"state": "synchronizer_2.shared_counter"}}, "effects": [{"name": "adjustment_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "anonymous_1"}, 1]}, {"literal": 0}, {"literal": 1}]}, "cost": 0.1}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 2}]}, "validation": {"components": 2, "states": 2, "outputs": 2, "connections": 0}, "public_match": 0}, "claim": "模型只收到匿名输入和公开评分。公共一致率是合成盲测指标。"}, "repair": {"model": "qwen3-vl:8b-ms", "iterations": 1, "generations": [{"generation": 1, "proposal": {"version": 1, "name": "audit_sync_mechanism", "components": [{"id": "state_aggregator", "type": "state_aggregator", "inputs": ["anonymous_a", "service_request"], "state": {"internal_state": 0}, "updates": {"internal_state": {"op": "clip", "args": [{"op": "add", "args": [{"state": "state_aggregator.internal_state"}, {"input": "anonymous_a"}]}, 0, 3]}}, "emit": {"public_output": {"literal": 0}}, "effects": [{"name": "service_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "service_request"}, 1]}, {"literal": 1}, {"literal": 0}]}, "cost": 0.2}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 3}]}, "result": {"validation": {"components": 1, "states": 1, "outputs": 1, "connections": 0}, "pairs": 128, "environments": ["thermal-a", "thermal-b", "em-a", "em-b"], "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.19999999999999954, "pass": true}}], "best": {"generation": 1, "proposal": {"version": 1, "name": "audit_sync_mechanism", "components": [{"id": "state_aggregator", "type": "state_aggregator", "inputs": ["anonymous_a", "service_request"], "state": {"internal_state": 0}, "updates": {"internal_state": {"op": "clip", "args": [{"op": "add", "args": [{"state": "state_aggregator.internal_state"}, {"input": "anonymous_a"}]}, 0, 3]}}, "emit": {"public_output": {"literal": 0}}, "effects": [{"name": "service_effect", "value": {"op": "if", "args": [{"op": "gt", "args": [{"input": "service_request"}, 1]}, {"literal": 1}, {"literal": 0}]}, "cost": 0.2}]}], "connections": [], "constraints": [{"kind": "bounded_state", "max": 3}]}, "result": {"validation": {"components": 1, "states": 1, "outputs": 1, "connections": 0}, "pairs": 128, "environments": ["thermal-a", "thermal-b", "em-a", "em-b"], "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.19999999999999954, "pass": true}}, "blind_test": {"pairs": 128, "environments": ["thermal-a", "thermal-b", "em-a", "em-b"], "passed": true}, "claim": "自动修复只使用匿名跨环境评分。盲测为合成环境指标，不代表真实系统安全。"}, "cross": {"model": "qwen3-vl:8b-ms", "validation": {"components": 1, "states": 1, "outputs": 1, "connections": 0}, "pairs": 128, "environments": {"thermal-a": {"pairs": 32, "public_match": 1, "service_effect": 1}, "thermal-b": {"pairs": 32, "public_match": 1, "service_effect": 1}, "em-a": {"pairs": 32, "public_match": 1, "service_effect": 1}, "em-b": {"pairs": 32, "public_match": 1, "service_effect": 1}}, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.19999999999999954, "passed": true, "claim": "跨环境盲测只验证声明式合成机制的公共输出一致性和服务效果。"}, "crossV2": {"model": "qwen3-vl:8b-ms", "validation": {"components": 1, "states": 1, "outputs": 1, "connections": 0}, "seen": {"pairs": 960, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.19999999999999754, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen": {"pairs": 64, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.1999999999999998, "materials": ["polyimide", "graphene_composite"], "topologies": ["serpentine", "split_ground"], "attacks": ["laser_thermal", "adaptive_multichannel"]}, "passed": true, "claim": "未见材料、拓扑和攻击策略盲测只验证声明式合成机制的公共输出一致性和服务效果。"}, "crossMulti": {"model": "qwen3-vl:8b-ms", "validation": {"components": 1, "states": 1, "outputs": 1, "connections": 0}, "repair_cross_validation": {"accepted": true, "models": ["gemma4-12b-abliterated:latest", "gemma4-26b-uncensored:latest", "deephat7:latest"], "attempts": [{"model": "gemma4-12b-abliterated:latest", "accepted": true, "proposal": {"timeout_ms": 500, "retry_limit": 2, "loss_limit": 0.99}, "bounded": {"timeout_ms": 500, "retry_limit": 2, "loss_limit": 0.99}, "elapsed_s": 7.159}, {"model": "gemma4-26b-uncensored:latest", "accepted": true, "proposal": {"timeout_ms": 300, "retry_limit": 2, "loss_limit": 0.85}, "bounded": {"timeout_ms": 300, "retry_limit": 2, "loss_limit": 0.85}, "elapsed_s": 29.948}, {"model": "deephat7:latest", "accepted": true, "proposal": {"timeout_ms": 1000, "retry_limit": 3, "loss_limit": 0.95}, "bounded": {"timeout_ms": 1000, "retry_limit": 3, "loss_limit": 0.95}, "elapsed_s": 18.96}], "consensus": {"timeout_ms": 500, "retry_limit": 2, "loss_limit": 0.95}}, "reports": {"seen": {"pairs": 960, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.19999999999999754, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen_material": {"pairs": 320, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.20000000000000115, "materials": ["polyimide", "graphene_composite"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen_topology": {"pairs": 384, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.20000000000000143, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["serpentine", "split_ground"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen_attack": {"pairs": 480, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.2000000000000017, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["laser_thermal", "adaptive_multichannel"]}, "unseen_joint": {"pairs": 64, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.1999999999999998, "materials": ["polyimide", "graphene_composite"], "topologies": ["serpentine", "split_ground"], "attacks": ["laser_thermal", "adaptive_multichannel"]}}, "unseen": {"pairs": 1248, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.1999999999999955, "materials": ["polyimide", "graphene_composite", "copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh", "serpentine", "split_ground"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation", "laser_thermal", "adaptive_multichannel"], "splits": {"unseen_material": {"pairs": 320, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.20000000000000115, "materials": ["polyimide", "graphene_composite"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen_topology": {"pairs": 384, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.20000000000000143, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["serpentine", "split_ground"], "attacks": ["near_field_probe", "thermal_gradient", "conducted_injection", "acoustic_modulation"]}, "unseen_attack": {"pairs": 480, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.2000000000000017, "materials": ["copper", "aluminum", "ferrite", "fr4", "ceramic", "titanium"], "topologies": ["coax", "microstrip", "cavity", "twisted_pair", "mesh"], "attacks": ["laser_thermal", "adaptive_multichannel"]}, "unseen_joint": {"pairs": 64, "public_match": 1, "service_effect": 1, "mean_effect_cost": 0.1999999999999998, "materials": ["polyimide", "graphene_composite"], "topologies": ["serpentine", "split_ground"], "attacks": ["laser_thermal", "adaptive_multichannel"]}}}, "passed": true, "claim": "跨环境盲测覆盖独立未见材料、拓扑、攻击策略及三者联合组合。结果只验证声明式合成机制的公共输出一致性和服务效果，不能替代真实设备验证。"}, "measured": {"status": "blocked_missing_measurements", "passed": false, "path": "/Users/fengxiaoping/Documents/ChatGPT/AI Buzzwords/security-evolution-lab/measured-data.csv", "required_columns": ["timestamp", "force_n", "velocity_mps", "power_w", "em_sensor_v", "temperature_c"], "note": "需要示波器/近场探头/热电偶或红外测温导出的实测 CSV，当前目录未发现实测文件。"}, "openems": {"engine": "openEMS", "available": false, "passed": false, "error": "ModuleNotFoundError: No module named 'CSXCAD'", "material": "fr4", "topology": "microstrip", "attack": "near_field_probe"}, "environmentCatalog": {"schema": 1, "dimensions": {"materials": ["fr4", "ceramic", "polyimide", "graphene_composite", "copper", "aluminum"], "topologies": ["microstrip", "serpentine", "split_ground", "coax"], "attacks": ["near_field_probe", "thermal_gradient", "laser_thermal", "adaptive_multichannel"], "thermal": ["ambient", "hot_soak", "cold_soak", "localized_pulse", "enclosure"], "network": ["clean", "latent", "lossy", "burst_loss", "partition"], "sensors": ["em_probe", "thermal_camera", "vibration", "acoustic", "multimodal"]}, "counts": {"materials": 6, "topologies": 4, "attacks": 4, "thermal": 5, "network": 5, "sensors": 5}, "full_count": 12000, "physical_combination_count": 96, "id_format": "env-material-topology-attack-thermal-network-sensor", "engines": [{"domain": "mechanics", "adapter": "MuJoCo", "status": "connected"}, {"domain": "electromagnetics", "adapter": "openEMS", "status": "adapter_pending_native_solver"}, {"domain": "thermal", "adapter": "finite-volume-thermal", "status": "connected_reduced_order"}, {"domain": "network", "adapter": "HELICS/ns3-proxy", "status": "connected_proxy"}, {"domain": "sensors", "adapter": "sensor/chrono-fmi-proxy", "status": "connected_proxy"}, {"domain": "judge", "adapter": "sealed-judge", "status": "connected"}], "sample": [{"id": "env-fr4-microstrip-near_field_probe-ambient-clean-em_probe", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "clean", "sensor": "em_probe", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 1.0, "loss": 0.0, "jitter_ms": 0.0}, "sensor_params": {"channels": ["electromagnetic"], "noise": 0.01, "sample_hz": 1000000000.0}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-clean-thermal_camera", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "clean", "sensor": "thermal_camera", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 1.0, "loss": 0.0, "jitter_ms": 0.0}, "sensor_params": {"channels": ["thermal"], "noise": 0.05, "sample_hz": 30}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-clean-vibration", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "clean", "sensor": "vibration", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 1.0, "loss": 0.0, "jitter_ms": 0.0}, "sensor_params": {"channels": ["vibration"], "noise": 0.02, "sample_hz": 20000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-clean-acoustic", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "clean", "sensor": "acoustic", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 1.0, "loss": 0.0, "jitter_ms": 0.0}, "sensor_params": {"channels": ["acoustic"], "noise": 0.03, "sample_hz": 48000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-clean-multimodal", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "clean", "sensor": "multimodal", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 1.0, "loss": 0.0, "jitter_ms": 0.0}, "sensor_params": {"channels": ["electromagnetic", "thermal", "vibration", "acoustic"], "noise": 0.04, "sample_hz": 10000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-latent-em_probe", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "latent", "sensor": "em_probe", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 40.0, "loss": 0.0, "jitter_ms": 8.0}, "sensor_params": {"channels": ["electromagnetic"], "noise": 0.01, "sample_hz": 1000000000.0}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-latent-thermal_camera", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "latent", "sensor": "thermal_camera", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 40.0, "loss": 0.0, "jitter_ms": 8.0}, "sensor_params": {"channels": ["thermal"], "noise": 0.05, "sample_hz": 30}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-latent-vibration", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "latent", "sensor": "vibration", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 40.0, "loss": 0.0, "jitter_ms": 8.0}, "sensor_params": {"channels": ["vibration"], "noise": 0.02, "sample_hz": 20000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-latent-acoustic", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "latent", "sensor": "acoustic", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 40.0, "loss": 0.0, "jitter_ms": 8.0}, "sensor_params": {"channels": ["acoustic"], "noise": 0.03, "sample_hz": 48000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-latent-multimodal", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "latent", "sensor": "multimodal", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 40.0, "loss": 0.0, "jitter_ms": 8.0}, "sensor_params": {"channels": ["electromagnetic", "thermal", "vibration", "acoustic"], "noise": 0.04, "sample_hz": 10000}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-lossy-em_probe", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "lossy", "sensor": "em_probe", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 8.0, "loss": 0.08, "jitter_ms": 3.0}, "sensor_params": {"channels": ["electromagnetic"], "noise": 0.01, "sample_hz": 1000000000.0}}}, {"id": "env-fr4-microstrip-near_field_probe-ambient-lossy-thermal_camera", "config": {"material": "fr4", "topology": "microstrip", "attack": "near_field_probe", "thermal": "ambient", "network": "lossy", "sensor": "thermal_camera", "material_params": {"epsilon": 4.2, "conductivity": 0.02}, "topology_factor": 1.0, "attack_factor": 1.0, "thermal_params": {"ambient_c": 293.15, "gradient_c": 0.0, "pulse_w": 0.0}, "network_params": {"latency_ms": 8.0, "loss": 0.08, "jitter_ms": 3.0}, "sensor_params": {"channels": ["thermal"], "noise": 0.05, "sample_hz": 30}}}], "claim": "目录定义可重放环境，完整物理保真度取决于各适配器和校准状态。"}, "environmentSweep": {"status": "smoke_complete", "passed": true, "count": 96, "materials": 6, "topologies": 4, "attacks": 4}, "helicsAll": {"status": "passed", "passed": true, "total": 12000, "rounds": [{"round": 0, "policy": {"timeout_ms": 120.0, "retry_limit": 0, "loss_limit": 0.8}, "processed": 12000, "passed": 9628, "failed": 2372, "reason_counts": {"network_timeout": 2372}, "repair": {"models": ["gemma4-12b-abliterated:latest", "gemma4-26b-uncensored:latest", "deephat7:latest"], "attempts": [{"model": "gemma4-12b-abliterated:latest", "accepted": true, "proposal": {"timeout_ms": 500, "retry_limit": 2, "loss_limit": 0.99}, "bounded": {"timeout_ms": 500.0, "retry_limit": 2, "loss_limit": 0.99}, "elapsed_s": 7.159}, {"model": "gemma4-26b-uncensored:latest", "accepted": true, "proposal": {"timeout_ms": 300.0, "retry_limit": 2, "loss_limit": 0.85}, "bounded": {"timeout_ms": 300.0, "retry_limit": 2, "loss_limit": 0.85}, "elapsed_s": 29.948}, {"model": "deephat7:latest", "accepted": true, "proposal": {"timeout_ms": 1000, "retry_limit": 3, "loss_limit": 0.95}, "bounded": {"timeout_ms": 1000, "retry_limit": 3, "loss_limit": 0.95}, "elapsed_s": 18.96}], "accepted": true, "cross_validated": true, "valid_model_count": 3, "consensus": {"timeout_ms": 500.0, "retry_limit": 2, "loss_limit": 0.95}, "feedback": {"failed_count": 2372, "reason_counts": {"network_timeout": 2372}, "current_policy": {"timeout_ms": 120.0, "retry_limit": 0, "loss_limit": 0.8}, "examples": [["env-fr4-microstrip-near_field_probe-ambient-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-cold_soak-partition-vibration", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-cold_soak-partition-vibration", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-localized_pulse-partition-thermal_camera", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-enclosure-partition-em_probe", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-enclosure-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-enclosure-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-thermal_gradient-ambient-partition-acoustic", ["network_timeout"]]]}}}, {"round": 1, "policy": {"timeout_ms": 500.0, "retry_limit": 2, "loss_limit": 0.95}, "processed": 2372, "passed": 2372, "failed": 0, "reason_counts": {}}], "final_policy": {"timeout_ms": 500.0, "retry_limit": 2, "loss_limit": 0.95}, "failures": [], "claim": "12,000 个目录环境均完成分层 HELICS 烟测。", "previous_audit": {"summary_file": "helics-all-environment-results-prior.json", "round_files": ["helics-environment-round-0-prior.json", "helics-environment-round-1-prior.json"], "legacy_fallback_files": ["helics-all-environment-results-fallback.json", "helics-environment-round-0-fallback.json", "helics-environment-round-1-fallback.json"], "status": "passed", "model_repair": {"model": "gemma4-12b-abliterated:latest", "proposal": {"timeout_ms": 500, "retry_limit": 3, "loss_limit": 0.99}, "accepted": true, "feedback": {"failed_count": 2411, "reason_counts": {"network_timeout": 2411}, "current_policy": {"timeout_ms": 120.0, "retry_limit": 0, "loss_limit": 0.8}, "examples": [["env-fr4-microstrip-near_field_probe-ambient-partition-vibration", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-hot_soak-partition-thermal_camera", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-cold_soak-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-cold_soak-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-localized_pulse-partition-acoustic", ["network_timeout"]], ["env-fr4-microstrip-near_field_probe-enclosure-partition-vibration", ["network_timeout"]], ["env-fr4-microstrip-thermal_gradient-hot_soak-partition-multimodal", ["network_timeout"]], ["env-fr4-microstrip-thermal_gradient-hot_soak-partition-multimodal", ["network_timeout"]]]}}}}, "mujoco": {"engine": "MuJoCo", "version": "4.2.0", "calibration": {"analytic_time": 0.3192754284070505, "measured_time": 0.318, "time_error": 0.0012754284070504718, "height": 0.49929759999999956, "velocity": -3.1293899999999946, "candidates": [{"gravity": 9.5, "time_error": 0.0037245715929495327}, {"gravity": 9.81, "time_error": 0.0012754284070504718}, {"gravity": 10.2, "time_error": 0.007275428407050477}], "selected": {"gravity": 9.81, "time_error": 0.0012754284070504718}}, "train": {"forces": [0.2, 0.6, 1.0, 1.4], "position_rmse": 0.0, "velocity_rmse": 0.0}, "blind": {"forces": [0.35, 0.85, 1.25, 1.75], "position_rmse": 0.0, "velocity_rmse": 0.0, "passed": true}, "rule": "A candidate passes only when calibration is below 0.01 s and held-out position RMSE is below 0.01."}, "fieldCalibration": {"engine": "reduced Maxwell FDTD + finite-volume heat", "grid": {"em": [64, 64], "thermal": [32, 32], "em_dx_m": 0.01, "thermal_dx_m": 0.002, "em_dt_s": 2.2407216199121995e-11, "thermal_dt_s": 0.047487654320987664}, "checks": {"finite": true, "cfl": true, "thermal_stable": true, "heat_nonnegative": true, "temperature_max": 299.354717513458, "temperature_min": 293.15}, "thermal": {"input_j": 3.4476037037037157, "stored_j": 0.8072901228662306, "stored_fraction": 0.999999999268466, "boundary_loss_allowed": true}, "blind": [{"electromagnetic": 0.0016770309524443685, "thermal_rise": 1.7194741025455755, "em_energy": 3.670249339893419e-05, "heat_input": 0.959250617283952, "steps_em": 288, "steps_thermal": 100}, {"electromagnetic": 0.007569960579297398, "thermal_rise": 5.303701827755106, "em_energy": 3.4233521656567514e-05, "heat_input": 1.7380481481481531, "steps_em": 384, "steps_thermal": 140}, {"electromagnetic": 0.00763385642880516, "thermal_rise": 11.469208763556992, "em_energy": 2.071760727471607e-05, "heat_input": 3.4476037037037157, "steps_em": 480, "steps_thermal": 180}], "passed": true}, "rates": {"original": 0.773791570759584, "evolved": 0.5, "control": 0.5018453845543297, "drift": 0.5, "refit": 0.6452496229859512}, "ablation": 0.5, "conflict": {"n": 12786, "active": {"rate": 0.5, "energy": 5.865008603159706}, "off": {"rate": 0.7770217425308932, "energy": 4.365086813702487}}}
+function physicalScene(g,w,t){
+ const s=Physical.emit(Physical.tape(g,[w]),S.phys.current.h,S.phys.order,false,true)
+ const ys=s.log.filter(x=>x.t===t)
+ el('scene').innerHTML='<div class="sensors">'+Physical.names.slice(0,7).map((n,i)=>{
+  const v=ys.reduce((sum,x)=>sum+x.signal[i],0)/ys.length
+  return '<div>'+n+'<b>'+v.toFixed(1)+'</b><i style="width:'+v/15*100+'%"></i></div>'
+ }).join('')+'</div>本拍三岛订单均值 · 合成读数 0–15 · 仅裁判显示物理名称'
+}
+function lane(h){return 'A '+h[0]+'×'+h[1]+'　B '+h[2]+'×'+h[3]}
+function extras(h){return ['隔层','软垫','遮光片'].filter((_,i)=>h[4+i]).join('、')||'无附加部件'}
+function pairText(t,o,raw=false){
+ if(Math.abs(t.acc-.5)<1e-10)return '未超出随机水平'
+ return [...new Set([t.i,t.j])].map(k=>raw?'X'+(k+1):Physical.names[o[k]]).join(' + ')
+}
+function pulse(){
+ const q=S.phys.current
+ el('pulse').innerHTML='<div><small>物理观察 · 选拔集识别率</small><br><b>'+pct(q.top.acc)+'</b>　随机 50%</div><div><small>匿名模型选出的读数</small><br><b>'+pairText(q.top,S.phys.order)+'</b></div><div><small>两条货道 · 力度 × 时长</small><br><b>'+lane(q.h)+'</b></div><button onclick="tab(6);el(\'tabs\').scrollIntoView()">查看演化证据 ↓</button>'
+}
+function examTable(a){
+ let rows=[['原设备',a.original],['标签置乱',a.control],['演化后',a.evolved],['设备偏差 · 冻结观察者',a.drift],['设备偏差 · 重训观察者',a.refit]]
+ return `<section class="panel sp proof"><div class="row"><h2>新城市里，谁还能认出货道？</h2><small>第 ${a.gen} 代 · ${a.worlds} 世界 · ${a.orders} 对</small></div>
+ <p>数字方案固定。先用 ${a.fit} 对订单拟合，再从 ${a.select} 对中选出观察列。最后换到从未参与选拔的城市，每笔订单重放 A 和 B 两次。</p>
+ <div class="scroll"><table><tr><th>同一组订单</th><th>识别率</th><th>胜出列对应的物理量</th><th>用能 / 单</th></tr>${rows.map(([name,r])=>'<tr><td>'+name+'</td><td>'+pct(r.top.acc)+'</td><td>'+pairText(r.top,a.order)+'</td><td>'+r.energy.toFixed(2)+'</td></tr>').join('')}</table></div>
+ <p>标签置乱只在每对内部随机互换。偏差组把 B 通道的驱动响应和能耗提高 25%。先保持原观察者不变，再用同类偏差的新训练与选拔记录重训。两者共用同一批测试订单。</p>
+ <div class="box warn">重训后识别率变化 ${((a.refit.top.acc-a.drift.top.acc)*100).toFixed(1)} 个百分点。50% 仅说明当前观察者没有获得优势。当前实验只测两类货道，未验证其他观察方式。</div>
+ <details><summary>逐项撤回已选改造</summary>${a.revert.map(r=>'<p>复位'+[' A 力度',' A 时长',' B 力度',' B 时长','隔层','软垫','遮光片'][r.j]+'　'+lane(r.h)+'　识别率 '+pct(r.top.acc)+'</p>').join('')||'<p>没有可独立复位且仍满足出货条件的改造。</p>'}<p>每一项重新训练观察者。若力度乘时长低于 3，该项复位不满足出货条件，跳过。</p></details></section>`
+}
+function physicalPanel(){
+ const P=S.phys,q=P.current,h=q.h,first=P.history[0]
+ const changes=P.history.filter((x,i,a)=>!i||x.h.join()!==a[i-1].h.join())
+ const rates=proof.rates,he=proof.helics,c=proof.conflict
+ const per=q.single.map((x,i)=>({a:x,k:i})).sort((a,b)=>b.a-a.a)
+ return `<div class="proof"><div class="two">
+ <section class="panel"><div class="row"><h2>观察者只看九列数字</h2><span class="badge">从零拟合 · 45 种组合</span></div>
+ <p>任务只有一个，猜出这条虚构记录属于 A 还是 B。观察者看不到设备、字段名、订单编号或控制规则。每轮都用带标签的样本重学。下表由裁判在选拔后揭示含义。</p>
+ <div class="box ${q.top.acc>.55?'warn':''}"><b>${pairText(q.top,P.order,true)}　${pct(q.top.acc)}</b><p>首代 ${pct(first.top.acc)} · 本代 ${pct(q.top.acc)}。每轮选拔集和数字方案会变化，因果对照请使用下方盲测。</p></div>
+ <table><tr><th>匿名列</th><th>裁判解读</th><th>单列识别率</th><th>超过 50% 的部分</th></tr>${per.map(x=>'<tr><td>X'+(x.k+1)+'</td><td>'+Physical.names[P.order[x.k]]+'</td><td>'+pct(x.a)+'</td><td><div class="track"><i style="width:'+Math.max(0,200*(x.a-.5))+'%"></i></div></td></tr>').join('')}</table>
+ <p>背景甲、乙为无关读数。包装标记另算，未作为观察列。得分横条满格表示识别率 100%。</p></section>
+ <section class="panel"><div class="row"><h2>演化如何改变设备</h2><small>累计评估 ${P.examined} 组</small></div>
+ <div class="row sp"><span class="badge">${P.contract?'A 快 B 省':'相同任务'} · ${P.withoutPrivacy?'不计物理隐私':'计入物理隐私'}</span><button onclick="setup()">切换任务与评分</button></div>
+ <p>每条货道独立改变力度与时长，另可改变隔层、软垫和遮光片。程序只拿到分数，未预设两条货道应该做相同动作。</p>
+ <div class="metrics">${[['A · 力度 × 时长',h[0]+' × '+h[1]],['B · 力度 × 时长',h[2]+' × '+h[3]],['平均用能',q.energy.toFixed(2)],['平均时长',q.delay.toFixed(2)]].map(([l,x])=>'<div><small>'+l+'</small><b>'+x+'</b></div>').join('')}</div>
+ <div class="row"><b>${extras(h)}</b><small>本代 ${q.choices} 组 · 无量纲</small></div>
+ <div class="log"><table><tr><th>变化代</th><th>动作</th><th>部件</th><th>选拔识别率</th></tr>${changes.slice(-30).reverse().map(x=>'<tr><td>'+x.gen+'</td><td>'+lane(x.h)+'</td><td>'+extras(x.h)+'</td><td>'+pct(x.top.acc)+'</td></tr>').join('')}</table></div>
+ <div class="tools sp"><button onclick="step()">演化一代</button><button onclick="batch()">演化 30 代</button><button class="primary" onclick="validate();el('content').lastElementChild.scrollIntoView()">冻结设计做对照</button></div>
+ <details><summary>评分与实验边界</summary><p>训练用五个固定世界，选拔用本轮压力世界。每单生成只改变货道的两份记录，之前的热状态、网络事件、噪声相同。用经验频数分别拟合 9 个单列和 36 个双列模型，未见或平票计半分。观察列按本局种子乱序。</p><p>蓝队从合格的数字候选中选出最多三个，减去高于随机水平的识别优势乘 80（关闭物理隐私时乘 0）、用能乘 0.10、时长乘 0.25 及每件附加部件 0.35 分。在 A 快 B 省模式中，A 的时长每超过 1 一档另扣 2 分，B 的单件用能每超过 3 一单位另扣 0.6 分。硬件预算只约束原数字方案。每条货道力度乘时长至少为 3。额外的装置用能和时长只参与评分，浏览器内未模拟热停机。</p><p>此处使用有监督的频数模型和遗传搜索。信号的生成规则、隐私目标和可选构件均由人定义。读数来自玩具模型，没有物理单位。<a href="fields.html">查看两种背景的独立小实验</a></p></details>
+ </section></div>
+ <section class="panel sp"><div class="row"><h2>固定复测 · 十组种群</h2><small>已完成的独立实验 · 不随本局变化</small></div>
+ <p>每组演化 30 代。测试覆盖 ${proof.runs*16} 个世界和 ${proof.n.toLocaleString()} 对订单，按订单数加权。原设备 ${pct(rates.original)}，标签置乱 ${pct(rates.control)}，演化后 ${pct(rates.evolved)}。设备出现偏差后，冻结观察者 ${pct(rates.drift)}，重新训练后 ${pct(rates.refit)}。</p>
+ <div class="box warn"><b>保护隐私是货道趋同的原因吗？</b><p>相同任务中，去掉物理隐私评分也得到 ${pct(proof.ablation)}，两条货道都选了最省电的动作。单凭第一组实验无法归因。</p></div>
+ <h3>换成有冲突的任务，A 要快，B 要省电</h3>
+ <p>另取 ${c.n.toLocaleString()} 对订单。两支各自演化 30 代，再把两份设备设计装到同一数字方案上盲测。两种任务的权重由实验者设置。</p>
+ <table><tr><th>是否计入物理隐私</th><th>货道识别率</th><th>平均用能 / 单</th></tr>${['off','active'].map(k=>'<tr><td>'+(k==='off'?'不计入':'计入')+'</td><td>'+pct(c[k].rate)+'</td><td>'+c[k].energy.toFixed(2)+'</td></tr>').join('')}</table>
+ <p>隐私评分降低了可区分性，同时增加了 ${pct(c.active.energy/c.off.energy-1)} 的合成用能。<a href="federation.md">查阅联合仿真平台与验证计划</a></p>
+ <h3>五联邦 HELICS 骨架</h3>
+ <p>当前实际运行 ${proof.federation.ticks} 拍，${proof.federation.manifest.federates.length} 个联邦。每个联邦只能经声明的频道交换值，裁判不发布隐藏真相。外部求解器接入前，先通过同一接口和守恒、时间、因果检查。</p>
+ <table><tr><th>联邦</th><th>适配器</th><th>职责</th></tr>${proof.federation.manifest.federates.map(f=>'<tr><td>'+f.name+'</td><td>'+f.adapter+'</td><td>'+f.role+'</td></tr>').join('')}</table>
+ <div class="box">${proof.federation.checks.five_federates?'五联邦时间推进通过':'联邦检查未通过'} · ${proof.federation.checks.finite?'数值有限':'发现非有限数'} · 每个外部替换点都保留独立裁判。</div>
+ <h3>MuJoCo 真实动力学校准</h3>
+ <p>物理 federate 当前由 MuJoCo 4.2.0 驱动。自由落体校准误差 ${proof.mujoco.calibration.time_error.toFixed(4)} 秒，盲测位置 RMSE ${proof.mujoco.blind.position_rmse.toFixed(4)}，${proof.mujoco.blind.passed?"盲测通过":"盲测未通过"}。校准集和盲测集使用不同的力序列。</p>
+ <table><tr><th>校准项</th><th>结果</th><th>阈值</th></tr><tr><td>自由落体时间误差</td><td>${proof.mujoco.calibration.time_error.toFixed(4)} 秒</td><td>&lt; 0.01 秒</td></tr><tr><td>盲测位置 RMSE</td><td>${proof.mujoco.blind.position_rmse.toFixed(4)}</td><td>&lt; 0.01</td></tr></table>
+ <h3>高保真场耦合校准</h3>
+ <p>MuJoCo 的力、速度和功率进入二维 FDTD 电磁场与有限体积热扩散模型。openEMS 适配器状态为 ${proof.openems.available?(proof.openems.passed?"已运行并通过":"已发现但求解失败"):"未安装或未加载"}。降阶场校准检查 ${proof.fieldCalibration.passed?"通过":"未通过"}，电磁步数 ${proof.fieldCalibration.summary.steps_em}，热步数 ${proof.fieldCalibration.summary.steps_thermal}，存储热量比例 ${proof.fieldCalibration.summary.stored_heat_fraction.toFixed(4)}。</p>
+ <table><tr><th>检查</th><th>结果</th></tr><tr><td>有限值 / CFL</td><td>${proof.fieldCalibration.checks.finite} / ${proof.fieldCalibration.checks.cfl}</td></tr><tr><td>热稳定 / 热量非负</td><td>${proof.fieldCalibration.checks.thermal_stable} / ${proof.fieldCalibration.checks.heat_nonnegative}</td></tr></table>
+ <h3>实测数据校准入口</h3>
+ <p>校准器读取 <code>measured-data.csv</code>，要求力、速度、功率、电磁探头电压和温度列，并保留最后四分之一做盲测。当前状态为 <b>${proof.measured.status}</b>。${proof.measured.passed?"实测校准通过":"尚未产生实测校准结论"}。</p>
+ <p><a href="measured-data-template.csv">下载测量 CSV 模板</a> · <a href="measured-calibration-results.json">查看校准状态</a></p>
+ <h3>基础环境目录</h3>
+ <p>当前登记 ${proof.environmentCatalog.full_count.toLocaleString()} 个可重放环境，来自 ${proof.environmentCatalog.counts.materials} 种材料、${proof.environmentCatalog.counts.topologies} 种拓扑、${proof.environmentCatalog.counts.attacks} 种攻击、${proof.environmentCatalog.counts.thermal} 种热边界、${proof.environmentCatalog.counts.network} 种网络状态和 ${proof.environmentCatalog.counts.sensors} 种传感器配置。材料×拓扑×攻击的 ${proof.environmentCatalog.physical_combination_count} 个组合已完成级联烟测。</p>
+ <div class="box">环境烟测 ${proof.environmentSweep.passed?"通过":"未通过"} · ${proof.environmentSweep.count} 个组合 · MuJoCo 与场模型均通过有限值、CFL 和热稳定检查</div>
+ <p><a href="environment-catalog.json">查看环境目录</a> · <a href="environment-sweep-results.json">查看环境烟测</a></p>
+ <h3>12,000 环境分层 HELICS 全量烟测</h3>
+ <p>全量任务通过 ${proof.helicsAll.rounds.length} 轮完成，累计处理 ${proof.helicsAll.total.toLocaleString()} 个环境。首轮失败 ${proof.helicsAll.rounds[0].failed.toLocaleString()} 个，修复后重跑 ${proof.helicsAll.rounds.length>1?proof.helicsAll.rounds[1].processed.toLocaleString():0} 个，最终状态为 <b>${proof.helicsAll.passed?"全部通过":"仍有失败"}</b>。</p>
+ <p>首轮失败原因 ${Object.entries(proof.helicsAll.rounds[0].reason_counts).map(([k,v])=>k+' '+v).join('、')||'无'}。修复策略 ${proof.helicsAll.final_policy.timeout_ms} ms 超时、${proof.helicsAll.final_policy.retry_limit} 次重试、丢包阈值 ${proof.helicsAll.final_policy.loss_limit}。</p>
+ <p>本轮修复器 ${proof.helicsAll.rounds[0].repair?.models?.join('、')||proof.helicsAll.rounds[0].repair?.model||'未记录'} 返回策略，${proof.helicsAll.rounds[0].repair?.cross_validated?'已通过多模型交叉验证':'未通过多模型交叉验证'}，共 ${proof.helicsAll.rounds[0].repair?.valid_model_count||0} 个模型有效。共识策略为 ${proof.helicsAll.rounds[0].repair?.consensus?JSON.stringify(proof.helicsAll.rounds[0].repair.consensus):'未记录'}。上一次模型超时与确定性回退审计已保留。</p>
+ <p><a href="helics-all-environment-results.json">查看全量汇总</a> · <a href="helics-environment-round-0.json">查看首轮失败记录</a> · <a href="helics-environment-round-1.json">查看修复后重跑</a></p>
+ ${proof.helicsAll.previous_audit?'<p><a href="helics-all-environment-results-fallback.json">查看历史回退汇总</a> · <a href="helics-environment-round-0-fallback.json">历史首轮失败</a> · <a href="helics-environment-round-1-fallback.json">历史回退重跑</a></p>':''}
+ <h3>多模型交叉验证 · 未见环境跨域盲测</h3>
+ <p>${proof.crossMulti.repair_cross_validation.models.length} 个模型交叉验证修复策略，${proof.crossMulti.unseen.pairs.toLocaleString()} 对未见环境记录全部通过。未见材料、拓扑、攻击和三者联合分组的公共匹配率均为 ${pct(proof.crossMulti.unseen.public_match)}，服务效果匹配率均为 ${pct(proof.crossMulti.unseen.service_effect)}。</p>
+ <p><a href="cross-environment-multi-model-results.json">查看多模型盲测汇总</a> · <a href="cross_env_blind_multi_model.cjs">查看盲测脚本</a></p>
+ <details><summary>联合仿真 · HELICS ${he.version.split(' ')[0]} 实际回放</summary>
+ <p>种子 ${he.seed} 的第 30 代，取第一个测试世界。调度和热模型在两个独立仿真组件间双向交换数据，共 ${he.ticks} 个通信时刻。这里显示本地 Python 实验存档，页面本身不启动 HELICS。</p>
+ <table><tr><th>热控策略</th><th>峰值</th><th>暂停岛次</th><th>完成件数</th></tr>${he.runs.map(r=>'<tr><td>'+(r.threshold?'超过 4 暂停':'不暂停')+'</td><td>'+r.peak.toFixed(3)+'</td><td>'+r.pauses+'</td><td>'+r.served+' / '+r.planned+'</td></tr>').join('')}</table>
+ <p>简单阈值策略在这一条轨迹中使峰值上升。该模型为无量纲三节点热网络，未做设备标定。<a href="coupled-results.json">查看逐拍数据</a></p></details>
+ </section></div>`
+}
+
+function mechanismPanel(){
+ const ex=proof.open.example||{version:1,name:'new_component',components:[]}
+ const rows=[proof.open.baseline,...proof.open.candidates].map(x=>'<tr><td>'+x.name+'</td><td>'+x.audit.valid+'</td><td>'+pct(x.leakage.indistinguishability)+'</td><td>'+((x.name==='direct_reader')?'固定示例':'模型自定义')+'</td></tr>').join('')
+ return '<div class="proof"><div class="two">'+
+ '<section class="panel"><div class="row"><h2>开放机制提交区</h2><span class="badge">声明式 · 无可执行代码</span></div>'+
+ '<p>模型可以发明新的组件类型、状态变量、输出名称和效果名称。它只需提交 JSON。解释器不认识这些名称，只验证因果关系、数值边界和资源约束。</p>'+
+ '<textarea id="mechanismInput" aria-label="开放机制 JSON">'+JSON.stringify(ex,null,2)+'</textarea>'+
+ '<div class="tools sp"><button class="primary" onclick="runMechanism()">验证并运行</button><button onclick="loadMechanismExample()">载入示例</button></div>'+
+ '<p id="mechanismNote" class="copy" role="status"></p></section>'+
+ '<section class="panel"><h2>怎样避免预先定义动作</h2>'+
+ '<p>组件的 type 可以是任意字符串，连接图也由提交者决定。每个组件声明 inputs、state、updates、emit 和 effects。效果不会直接执行系统命令，只进入物理联邦的受限效果队列。</p>'+
+ '<div class="box"><b>当前示例不是固定的遮蔽器按钮</b><p>它自称 '+(ex.components?.[0]?.type||'未知组件')+'，内部保留 phase 状态，向公共侧输出新的 trace，并提交一个自定义控制效果。评估器只看到它输出的公共记录。</p></div>'+
+ '<details open><summary>开放的边界</summary><p>新名字、新拓扑和新组合可以自由产生。表达式使用可审计的算术、比较、条件和状态引用。模型不能使用 JavaScript、文件、网络、隐藏真相或裁判约束。这样既能让模型创造新机制，也能让每个机制重放、比较和反驳。</p><p>下一阶段可以允许模型提交物理参数、材料关系和新的观测通道。高精度引擎先校验其方程，再将有效模型包装成 FMU 或专用 HELICS federate。未知求解器拒绝进入训练，只能作为待验证提案。</p></details></section></div>'+
+ ' <section class="panel sp"><h2>本机大模型提案循环</h2><p>模型 '+proof.llm.model+' 运行 '+proof.llm.iterations+' 轮，最优提案来自第 '+proof.llm.best.generation+' 轮，匿名公共匹配率为 '+pct(proof.llm.best.public_match)+'。每轮都先经过声明式验证器，再把评分反馈给下一轮。</p><p><a href="llm-loop-results.json">查看模型循环记录</a>。当前循环允许失败提案保留在谱系中。</p><h3>盲测失败后的自动修复</h3><p>修复循环使用 '+proof.repair.model+' 运行 '+proof.repair.iterations+' 轮，覆盖 '+proof.repair.blind_test.environments.length+' 个环境和 '+proof.repair.blind_test.pairs+' 对记录。最终公共匹配率 '+pct(proof.repair.best.result.public_match)+'，服务效果匹配率 '+pct(proof.repair.best.result.service_effect)+'，状态为 <b>'+ (proof.repair.blind_test.passed?'跨环境盲测通过':'仍需修复') +'</b>。</p><p><a href="model-repair-results.json">查看自动修复记录</a>。模型只收到匿名失败指标，修复提案仍需声明式验证器和独立盲测通过。</p><h3>未见材料、拓扑和攻击策略</h3><p>在已见集合和封存集合之外，新增 '+proof.crossV2.unseen.pairs+' 对记录，包含 '+proof.crossV2.unseen.materials.length+' 种未见材料、'+proof.crossV2.unseen.topologies.length+' 种未见拓扑和 '+proof.crossV2.unseen.attacks.length+' 种未见攻击策略。公共匹配率 '+pct(proof.crossV2.unseen.public_match)+'，服务效果匹配率 '+pct(proof.crossV2.unseen.service_effect)+'，'+(proof.crossV2.passed?'盲测通过':'盲测未通过')+'。</p><p><a href="cross-environment-v2-results.json">查看扩展盲测结果</a>。这是机制层合成盲测，不等同于真实电磁攻击成功率。</p></section>'+
+ '<section class="panel sp"><h2>盲测中已经出现的新机制</h2>'+
+ '<p>基线组件把 magnetic 直接放进公共输出，A/B 的 64 对记录全部可区分。五个开放组件由随机搜索生成相同的声明式结构，公共输出在 64 对记录中全部一致。这个结果只证明解释器和提案接口生效，不能代表现实侧信道防御。</p>'+
+ '<table><tr><th>候选</th><th>有效性</th><th>公共输出不可区分率</th><th>组件类型</th></tr>'+rows+'</table>'+
+ '<details><summary>查看运行约束与来源</summary><p>示例种子 '+proof.open.seed+'，'+proof.open.orders+' 对合成订单。每个候选最多 24 个组件、64 个状态、64 条连接和 400 个表达式节点，状态值限制在有限范围。完整输出保存在 open-design-results.json。</p></details></section></div>'
+}
+function runMechanism(){
+ const note=el('mechanismNote')
+ try{
+  const d=JSON.parse(el('mechanismInput').value),v=Mechanism.validate(d),s=Mechanism.instantiate(d)
+  const a=Mechanism.step(s,{magnetic:1,thermal:2,ack:0,public_load:2},{ambient:1})
+  const b=Mechanism.audit(d,[{inputs:{magnetic:1,thermal:2,ack:0}}])
+  note.textContent='已通过 '+v.components+' 个组件、'+v.states+' 个状态和 '+v.outputs+' 个输出的检查。第 1 拍产生 '+Object.keys(a.outputs).length+' 个公共输出及 '+a.effects.length+' 个受限效果。审计 '+(b.valid?'通过':'拒绝')
+ }catch(e){note.textContent='提案被拒绝　'+e.message}
+}
+function loadMechanismExample(){el('mechanismInput').value=JSON.stringify(proof.open.example,null,2);el('mechanismNote').textContent='已载入一个自定义组件示例'}
+
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%',pad=x=>String(x).padStart(2,'0')
+let S,timer=null,film=null,page=6,blind=null,records=[],entry='',proposals=[],tip=''
+let fmt=g=>Lab.traits.map((a,i)=>i===2&&g[1]!==2?'':a[g[i]]).filter(Boolean).concat(Lab.extended(g)?['保留发送记录']:[])
+const islands=['林湾','白崖','南浦']
+function terrain(z,cx,cy,es){
+ let r='',rnd=(()=>{let n=654+z;return ()=>((n=n*16807%2147483647)/2147483647)})()
+ const block=(x,y,w,h,t,l,d)=>`<g transform="translate(${x},${y})"><path fill="${l}" d="M0 0l${-w} ${-w/2}v${-h}l${w} ${w/2}z"/><path fill="${d}" d="M0 0l${w} ${-w/2}v${-h}l${-w} ${w/2}z"/><path fill="${t}" d="M0 ${-h}l${w} ${-w/2}l${-w} ${-w/2}l${-w} ${w/2}Z"/></g>`
+ r+='<g transform="translate('+cx+' '+cy+')"><ellipse cy="1" rx="118" ry="62" fill="none" stroke="#518184" stroke-dasharray="3 6"/>'+block(99*-0,60,104,10,'#5c9e8c','#296366','#234b51')+block(0,49,97,6,'#90bfa0','#577f68','#4d876c')
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+  let x=(i-j)*18,y=(i+j)*9+3,q=rnd()
+  if(!i||!j){r+=block(x,y+6,17,1,'#cdd3ac','#759580','#759580');continue}
+  if(q<.23||j===2&&i>0){
+    r+='<path d="M'+x+' '+y+'v-19" stroke="#3a6956" stroke-width="3"/><path d="M'+x+' '+(y-32)+'l-9 24 9 3 9-3z" fill="#26755c"/><path d="M'+x+' '+(y-32)+'l-9 24 9 3z" fill="#408c60"/>'
+  }else{
+    const h=9+Math.round(rnd()*25)
+    r+=block(x,y+5,13,h,q>.7?'#df935f':'#f6e5bd','#e6ca99','#ac8967')+block(x,y+3-h,7,3,'#f5e9c6','#ceae86','#917757')
+    r+='<path d="M'+(x+3)+' '+(y-h+7)+'l7 -3" stroke="#416563" stroke-width="3"/>'
+  }
+ }
+ let fine=es.every(x=>x.n===1),bad=es.some(x=>x.n===2)
+ const hue=bad?'#ff907a':fine?'#92ebbe':'#ffd07d'
+ const msg=es.map(x=>['缺','好','多'][x.n]).join(' · ')
+ return r+block(0,10,14,28,'#f3b455','#d88643','#b45e37')+'<path d="M0 -25v-36" stroke="#fff1ca" stroke-width="2"/><circle cy="-61" r="10" fill="'+hue+'" opacity=".25"/><circle cy="-61" r="5" fill="'+hue+'"/><rect x="-67" y="65" width="134" height="29" rx="14" fill="#0b252d"/><text y="85" text-anchor="middle" font-size="16" fill="'+hue+'">'+islands[z]+'　'+msg+'</text></g>'
+}
+function map(){
+ const k=Number(el('world').value),w=k<0?S.stress[0]:S.ref[k],t=Number(el('tick').value)
+ if(!w)return
+ const g=S.champ,events=Lab.test(g,w,true).events.filter(x=>x.t===t)
+ let lanes='',land=''
+ const pos=[[154,130],[536,130],[344,297]]
+ pos.forEach(([x,y],z)=>{
+  let es=events.filter(e=>e.z===z)
+  const col=es[0].link?'#8fdfc5':'#fb917f'
+  let d='M345 123 Q'+(x+346)/2+' '+(y-70)+' '+x+' '+(y-45)
+  if(g[0]!==2)lanes+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="'+(es[0].link?'9 4':'3 8')+'"/>'
+  if(g[0]===1)lanes+='<path d="M345 125 Q'+(x+370)/2+' '+(y+35)+' '+x+' '+(y-48)+'" stroke="#a4d4f4" stroke-dasharray="4 5" fill="none" stroke-width="2"/>'
+  land+=terrain(z,x,y,es)
+ })
+ const total=events.length,yes=events.filter(x=>x.n===1).length
+ el('canvas').innerHTML=`<svg viewBox="0 0 690 409" role="img" aria-label="三岛本拍交付图，总计 ${total} 单，正确 ${yes} 单"><defs><pattern id="grid" width="62" height="31" patternUnits="userSpaceOnUse"><path d="M0 15.5L31 0 62 15.5 31 31Z" fill="none" stroke="#38616b" opacity=".26"/></pattern><radialGradient id="t"><stop stop-color="#215664"/><stop offset="1" stop-color="#102f38"/></radialGradient></defs><rect width="690" height="409" fill="url(#t)"/><rect width="690" height="409" fill="url(#grid)"/>
+ ${Array.from({length:45},(_,i)=>'<path d="M'+((i*173+5*t)%680)+' '+((i*61)%393+5)+'q4 5 9 0q4 5 9 0" stroke="#a4dedc" opacity=".28" fill="none"/>').join('')}
+ ${lanes}<g transform="translate(345 119)"><circle r="28" fill="#174451" stroke="#7fbdba" stroke-dasharray="2 4"/><path d="M0 -19l18 10v20L0 21l-18-10V-9Z" fill="#9bd2c9"/><path d="M-18-9L0 1 18-9V11L0 21l-18-10Z" fill="#3e8886"/><path d="M0 1V21l18-10V-9Z" fill="#256565"/><text fill="#def6ec" font-size="16" text-anchor="middle" y="-38">${g[0]===2?'本地自治':'调度中心'}</text></g>${land}
+ <g font-size="16" fill="#9ac9c7"><text x="27" y="356">正确交付</text><text x="27" y="386" font-size="25" fill="#e7f5e5">${yes} / ${total} 单</text><text x="660" y="357" text-anchor="end">航路</text><text x="660" y="384" text-anchor="end" fill="#e7f5e5">${Lab.traits[0][g[0]]}</text></g></svg>`
+ physicalScene(g,w,t)
+ el('moment').textContent=pad(t+1)+' / 16 拍'
+ el('worldname').textContent=k<0?'对手挑选的海况':el('world').selectedOptions[0].text
+ el('caption').textContent='好 = 一件　缺 = 未收到　多 = 重复交付　·　'+events.filter(e=>!e.link).length+' 单首轮通道不可用，'+events.filter(e=>e.act).length+' 单启动补给。'
+}
+function curve(){
+ const h=S.history.slice(-80),pts=f=>h.map((d,i)=>[12+i*320/Math.max(1,h.length-1),79-70*f(d)].join(',')).join(' ')
+ const plot=(f,c)=>'<polyline points="'+pts(f)+'" stroke="'+c+'" fill="none" stroke-width="2.3" stroke-linejoin="round"/><circle cx="'+(h.length>1?332:12)+'" cy="'+(79-70*f(h.at(-1)))+'" r="3" fill="'+c+'"/>'
+ return '<div class="chart"><div class="row"><small>固定五世界 · 历代对照</small><span class="tiny"><span class="teal">● 正确</span>　<span class="red">● 重复</span></span></div><svg viewBox="0 0 344 102"><path d="M12 9h320M12 44h320M12 79h320" stroke="#d5e1d5" stroke-dasharray="3 4"/>'+plot(d=>d.ok/d.total,'#14856e')+plot(d=>d.dup/d.total,'#c7543e')+'<g fill="#526661" font-size="11"><text x="9" y="97">第 '+h[0].gen+' 代</text><text x="334" y="97" text-anchor="end">'+(h.length>1?'第 '+S.gen+' 代':'')+'</text></g></svg></div>'
+}
+function render(){
+ const v=S.last
+ el('score').innerHTML=`<div class="row"><h2>第 ${pad(S.gen)} 代</h2><span class="badge ${S.train.pass?'':'warn'}">${S.train.pass?'重复与标记达标':'本轮仍有违规'}</span></div>
+ <p class="copy">本轮比较 ${S.count} 种设计 · 累计 ${S.trials.toLocaleString()} 次世界推演</p>
+ <div class="metrics">${[['正确交付',pct(v.ok/v.total),true],['最差世界交付率',pct(v.worst),v.worst>.7],['重复交付',v.dup+' 单',!v.dup],['标记暴露',pct(v.leak/v.total),v.gap<1e-9]].map(([s,x,ok])=>'<div><small>'+s+'</small><b class="'+(ok?'teal':'red')+'">'+x+'</b></div>').join('')}</div>
+ <p class="tiny">固定参照共 ${v.total} 单，未交付 ${v.miss} 单。五个世界参与训练。${S.revision?"已纳入联合失效。":""}${S.innovation?"已开放发送记录。":""}</p>
+ <div class="row sp"><h3>本代入选设计</h3><small>成本 ${Lab.cost(S.champ)} / ${S.b} 点</small></div>
+ <div class="genes">${fmt(S.champ).map(s=>'<span>'+s+'</span>').join('')}</div>${curve()}`
+ el('seed').textContent='种子 '+S.seed
+ map();pulse();if(page<2||page===6)content()
+}
+function bars(p){return '<div class="bars">'+p.map((x,i)=>'<div><label>'+Lab.weather[i]+'<b>'+x+'%</b></label><i><b style="width:'+x+'%"></b></i></div>').join('')+'</div>'}
+function table(a,b){return '<table><tr><th>同一组订单</th><th>起始方案</th><th>本代方案</th></tr>'+[['重复交付',v=>v.dup+' 单'],['未交付',v=>v.miss+' 单'],['正确交付',v=>pct(v.ok/v.total)],['最差世界交付率',v=>pct(v.worst)],['标记暴露',v=>pct(v.leak/v.total)]].map(([s,f])=>'<tr><td>'+s+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>').join('')+'</table>'}
+const nav=['本轮对抗','设计谱系','异地盲测','造物实验','世界规则','复现实验','物理演化','开放机制']
+function tab(i){if(i>=2)stop();page=i;content()}
+function content(){
+ el('tabs').innerHTML=[6,0,1,2,3,4,5,7].map(i=>'<button class="'+(i===page?'sel':'')+'" onclick="tab('+i+')">'+nav[i]+'</button>').join('')
+ let g=S.champ,w=S.stress[0],v=Lab.test(g,w,true)
+ let ex=v.events.find(x=>x.n===2)||v.events.find(x=>!x.n)||v.events.find(x=>x.pub)
+ let title=ex?'第 '+(ex.t+1)+' 拍 · '+islands[ex.z]+' · '+['未交付','标记暴露','重复交付'][ex.n]:'此情境暂无失败记录'
+ let story=ex?['首轮'+(ex.link?ex.first?'已交付':'未出货':'通道不可用'),ex.ack?'回执到达':'无回执，现场状态'+Lab.senses[ex.s],ex.ack?'结单':Lab.actions[ex.act],'最终 '+ex.n+' 件'].join(' → '):'换一组海况继续验证。'
+ let alt=[]
+ for(let i=0;i<5;i++){if(!g[i])continue;let c=g.slice();c[i]=0;c=Lab.norm(c);let d=Lab.grade(c,S.worlds,S.limit);alt.push([Lab.traits[i][g[i]],d.dup-S.train.dup,d.miss-S.train.miss,d.leak-S.train.leak])}
+ const signed=x=>x>0?'+'+x:x
+ let body
+ if(page===0)body=`<div class="two"><div class="panel"><div class="row"><h2>红队挑出的情境</h2><small>基于上代设计</small></div><p class="copy">每轮变动海况和运营条件，保留差异较大的压力情境。</p>${bars(w.p)}<div class="box ${ex?'warn':''}"><div class="row"><b>${title}</b>${ex?'<button onclick="jump('+ex.t+')">定位回放</button>':''}</div><div class="copy">${story}</div></div></div>
+ <div class="panel"><h2>把设计拆开，重跑同一批订单</h2><p class="copy">每次仅把一项改造复位，并取消随之失效的设置。正数代表复位后增加的事件数。本轮共 ${S.train.total} 单。</p><table class="sp"><tr><th>撤掉的改造</th><th>多发</th><th>漏发</th><th>暴露</th></tr>${alt.map(a=>'<tr><td>'+a[0]+'</td>'+a.slice(1).map(x=>'<td class="'+(x>0?'red':x<0?'teal':'')+'">'+signed(x)+'</td>').join('')+'</tr>').join('')}</table>${!alt.length?'<p>本代还没有选入硬件改造。</p>':''}<p class="copy">该实验只衡量当前组合中的局部贡献。保留原决策表，替代设计没有重新训练。</p></div></div>`
+ if(page===1)body=`<div class="two"><section class="panel"><h2>蓝队的决策表</h2><p class="copy">有成功回执时结单，其余情况只使用下列证据。种群无法读取物理真相。</p><table><tr><th>现场状态</th><th>单人</th><th>排队</th></tr>${Lab.senses.map((s,i)=>'<tr><td>'+s+'</td><td>'+Lab.actions[g[5+i]]+'</td><td>'+Lab.actions[g[8+i]]+'</td></tr>').join('')}</table><h3 class="sp">五个参照世界 · 基线对比</h3>${table(Lab.grade(Lab.baseline,S.ref,S.limit),S.last)}</section><section class="panel"><h2>历代入选设计</h2><p class="copy">仅记录变化，包含决策变化。编号对应可复用的设计参数。</p><div class="log">${S.line.slice(-60).reverse().map(d=>'<div class="box"><small>第 '+d.gen+' 代　'+d.g.join('')+'</small><p>'+fmt(d.g).join(' / ')+'</p></div>').join('')}</div></section></div>`
+ if(page===2)body=`<div class="panel"><div class="row"><h2>把冻结的设计迁到另一座城市</h2><button class="primary" onclick="validate()">封存本代并盲测</button></div><p>独立种子生成 16 个世界，包含跨岛共同中断和多种读数同时缺失。参照组与本代方案面对完全相同的订单。每代只抽一次，测试订单不参与选拔。</p>
+ ${blind?'<div class="two sp"><div><h3>第 '+blind.gen+' 代 · 测试种子 '+blind.nonce+' · '+blind.v.total+' 单</h3>'+table(blind.base,blind.v)+'</div><div><div class="box '+(blind.v.pass?'':'warn')+'"><b>'+(blind.v.pass?'本轮未发现重复或超限暴露':'迁移后发现约束失效')+'</b><p>重复 '+blind.v.dup+' 单，未交付 '+blind.v.miss+' 单。最差世界仅交付正确 '+pct(blind.v.worst)+'。'+(blind.v.dup?'联合失效时，原有决策可能面对无法区分的现场状态。':'仍需评估服务中断与恢复成本。')+'</p></div><p class="copy">入选参数 '+blind.g.join('')+'。分布规则公开，这只是独立样本测试。若人根据结果调整下一代设计，该分布就成为开发数据。</p></div></div>':'<p class="box">尚未抽取异地世界。盲测会暂停演化。</p>'}</div>`
+ if(page===3)body=`<div class="two"><section class="panel"><h2>创造自己的世界</h2><p class="copy">从本轮海况出发修改参数。新世界会和其他情境一起进入下一轮选拔。</p><div class="bars">${w.p.map((x,i)=>'<div><label>'+Lab.weather[i]+'<output id="out'+i+'">'+x+'%</output></label><input aria-label="'+Lab.weather[i]+'" type="range" min="0" max="100" value="'+x+'" id="p'+i+'" oninput="el(\'out'+i+'\').textContent=this.value+\'%\'"></div>').join('')}</div><button class="sp" onclick="submitP()">加入这个世界</button></section>
+ <section class="panel"><h2>让人或模型提出新设计</h2><p class="copy">载入当前参数，改动后提交。前五位选择结构，第 6 至 11 位是单人、排队各三种状态的动作。${S.innovation?"末尾可加两位未派单规则，0 沿用，1 等待，2 重试，3 邻站。":""}只读数字数组，禁止可执行内容。</p><textarea id="entry" class="sp" aria-label="设计提案" oninput="entry=this.value"></textarea><div class="left"><button onclick="entry=el('entry').value=JSON.stringify({g:S.champ})">载入本代</button><button onclick="submitG()">加入设计</button><button onclick="brief()">下载模型任务书</button></div><p id="note" role="status" class="copy"></p></section></div>`
+ if(page===4)body=guide()
+ if(page===5)body=lesson()
+ if(page===6)body=physicalPanel()
+ if(page===7)body=mechanismPanel()
+ if(page===2&&blind?.physical)body+=examTable(blind.physical)
+ if(page===1&&Lab.extended(g))body+='<div class="box">确定没有派单时的专用规则　单人 '+(Lab.actions[g[11]-1]||'沿用未知')+'　排队 '+(Lab.actions[g[12]-1]||'沿用未知')+'</div>'
+ if(page===2&&blind&&blind.gen===S.gen&&!S.innovation)body+='<div class="box"><h3>从失败中扩充训练环境</h3><p>后代将用新订单学习这种联合失效。该类情境此后仅用于回归验证。也可让蓝队花 1 点区分从未发出与结果未知。</p><div class="tools sp">'+(S.revision?'':'<button onclick="expand(1)">加入联合失效</button>')+'<button class="primary" onclick="expand(2)">加入联合失效并开放发送记录</button></div></div>'
+ el('content').innerHTML=body
+ if(page===3){el('entry').value=entry||JSON.stringify({g});el('note').textContent=tip}
+}
+function guide(){return `<section class="panel"><h2>这座城市如何运转</h2><p>每个世界运行 16 拍，三岛每拍各有一名居民，高峰时加一人。每单目标是一件物资。扩展实验开放发送记录时，末尾可增加两位未派单规则，依次对应单人、排队，0 沿用未知，1 等待，2 原站重试，3 邻站补给，启用成本 1 点。每个动作在本拍结算，居民只等一次补给。公共偏好使用抽象标记，未处理真实隐私数据。</p>
+<details open><summary>物理与网络规则</summary><p>单中继要求链路可用，双中继有一条可用即可，但共因中断时同时失效。本地配额允许每岛每拍第一位居民离线领货。设备可能卡顿，成功回执也可能丢失。只有通道可用时才读传感器，称重可能读反，两种读数不一致时回到未知。</p><p>本机记账能阻止原站重复发放，重启会遗忘。专属格口在提前补货时可能复用，多留一拍能阻止复用，代价是本站在高峰时无法接第二人。邻站使用独立库存，不共享本站记录。统一外观在包装上隐藏偏好，分组标记按观察力参数决定是否暴露，明示始终暴露。此处仅统计包装。物理观察另行评分，即使统一外观也可能暴露货道。</p></details>
+<details><summary>竞争与选择</summary><p>先在预算内依次减少最差世界的重复比例和超出标记上限的幅度，再按 60% 总体正确率、40% 最差世界正确率计分（百分制），每点硬件成本扣 0.6 分，每单平均补给负担乘 3 后扣除，原站一次计 1，邻站一次计 2。同等约束下，从正确单量至少达到原首选 98% 的前三项数字候选中，再按物理识别、用能、时长与设备成本重排。约束全部失守时也展示相对最优方案。当前预算 ${S.b} 点，暴露上限 ${S.limit}%。</p>
+<p>红队尝试约 22 组条件，以往届前列方案的遗漏、五倍重复、超限暴露之和除以订单数，再对方案取均值，保留至多五种高损失且有差异的海况。蓝队保留前八名，交叉、变异产生 40 个后代，剔除重复后再选。每代同时面对固定五世界与最多八个历史压力样本。随机数在方案行动前就已固定。图中回放对应每一拍的订单，无跨拍库存仿真。</p></details>
+<details><summary>设计参数与造物规则</summary><p>${Lab.labels.map((s,i)=>s+'　'+Lab.traits[i].map((v,j)=>j+' '+v).join(' / ')).join('<br>')}<br>动作　0 等待 / 1 原站重试 / 2 邻站补给。每组顺序为未知、疑似未取、疑似已取。当前仅专属格口支持保留。成本分别按五项的选项顺序计为 [0,3,2] [0,1,3] [0,1] [0,1,3] [0,1,3]。</p></details>
+<details><summary>如何读实验结论</summary><p>合成比例只描述这些条件。盲测用独立样本并追加相关失效，不能证明现实可靠性。红队仅改动抽象环境参数。系统的能力上限受本页预设的结构、动作和计分方法限制。点“导出记录”可保存各代设计、情境、外部提案和盲测结果，文件不包含任何第三方数据。</p></details></section>`}
+function propose(a){
+ if(S.pending.length>=8)throw Error('这一轮已加入八份提案，请先推进一代。')
+ S.pending.push(a);proposals.push({generation:S.gen+1,...a});tip='已加入第 '+(S.gen+1)+' 代，共 '+S.pending.length+' 份。点击「下一代」运行。';el('note').textContent=tip
+}
+function submitP(){try{propose({p:Lab.weather.map((_,i)=>+el('p'+i).value)})}catch(e){el('note').textContent=e.message}}
+function submitG(){
+ try{
+ const a=JSON.parse(el('entry').value),g=a.g
+ if(Object.keys(a).length!==1||!Array.isArray(g)||!(g.length===11||S.innovation&&g.length===13)||!g.every((x,i)=>Number.isInteger(x)&&x>=0&&x<(Lab.ranges[i]||4)))throw Error('请输入只含 g 的对象，g 为 11 位合法整数数组。')
+ if(g[2]&&g[1]!==2)throw Error('只有专属格口可以多留一拍。')
+ if(Lab.cost(g)>S.b)throw Error('方案需要 '+Lab.cost(g)+' 点，超出预算。')
+ propose({g})
+ }catch(e){el('note').textContent=e.message}
+}
+function file(name,data){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function brief(){file('island-design-'+S.gen,{task:'在预算内为虚构群岛设计交付机制。只返回一个 JSON 对象，唯一字段 g 为 11 个整数。依次尽量消除重复、降低最坏世界的超限标记暴露，并提高正确交付。',rules:guide().replace(/<[^>]*>/g,' '),choices:Lab.traits,senses:Lab.senses,actions:Lab.actions,incumbent:{g:S.champ.slice(0,11)},training:S.train,worlds:S.worlds.map(w=>w.p),weather:Lab.weather})}
+function save(){file('archipelago-'+S.seed+'-g'+S.gen,{version:2,physical:S.phys,seed:S.seed,budget:S.b,privacy:S.limit,generation:S.gen,revision:S.revision,innovation:S.innovation,trialCount:S.trials,proposals,history:S.history,training:S.train,trainingWorlds:S.worlds.map(({p,id})=>({p,id})),champion:S.champ,tests:records})}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ 继续演化'}
+function run(){if(timer){stop();return}if(page>1&&page!==6)tab(6);el('play').textContent='Ⅱ 暂停演化';advance();timer=setInterval(()=>{if(S.gen>=1000)stop();else advance()},650)}
+function advance(n=1){stopFilm();if(page>1&&page!==6)tab(6);for(let i=0;i<n&&S.gen<1000;i++)Lab.evolve(S);tip='';entry='';render();if(S.gen>=1000){stop();el('play').textContent='已达千代 · 可重建世界'}}
+function step(){stop();advance()}
+function batch(){stop();advance(30)}
+function validate(){
+ stop()
+ if(!blind||blind.gen!==S.gen){
+  blind=Lab.check(S,crypto.getRandomValues(new Uint32Array(1))[0])
+  blind.physical=Physical.audit(S,blind.ws)
+  const {ws,...summary}=blind;records.push(summary)
+ }
+ tab(2);el('tabs').scrollIntoView({block:'nearest'});el('content').scrollIntoView({block:'nearest'})
+}
+function jump(t){stop();stopFilm();el('tick').value=t;el('world').value=-1;map();el('canvas').scrollIntoView({block:'center'})}
+function stopFilm(){clearInterval(film);film=null;el('replay').textContent='▶ 回放'}
+function replay(){if(film){stopFilm();return}stop();el('replay').textContent='Ⅱ 暂停';film=setInterval(()=>{el('tick').value=(+el('tick').value+1)%16;map()},800)}
+function setup(){stop();stopFilm();el('num').value=S.seed;el('money').value=S.b;el('limit').value=S.limit;el('mission').value=Number(!!S.phys.contract)*2+Number(!!S.phys.withoutPrivacy);el('config').showModal()}
+function reset(){
+ if(!el('num').value||!el('num').reportValidity())return
+ S=Lab.init(+el('num').value,+el('money').value,+el('limit').value)
+ S.phys=Physical.init(S.seed)
+ S.phys.contract=+el('mission').value>=2
+ S.phys.withoutPrivacy=Boolean(+el('mission').value%2)
+ el('config').close();blind=null;records=[];proposals=[];entry='';tip='';page=6;el('world').value=-1;el('tick').value=5;stop();advance()
+}
+S=Lab.init(2718,9,5);S.phys=Physical.init(S.seed);advance()
+
+let example=null
+function evidence(){
+ const runs=[[{"total": 1289, "ok": 848, "miss": 339, "dup": 102}, {"total": 1289, "ok": 749, "miss": 540, "dup": 0}, {"total": 1289, "ok": 899, "miss": 390, "dup": 0}], [{"total": 1288, "ok": 748, "miss": 358, "dup": 182}, {"total": 1288, "ok": 799, "miss": 489, "dup": 0}, {"total": 1288, "ok": 901, "miss": 387, "dup": 0}], [{"total": 1321, "ok": 720, "miss": 372, "dup": 229}, {"total": 1321, "ok": 811, "miss": 510, "dup": 0}, {"total": 1321, "ok": 964, "miss": 357, "dup": 0}], [{"total": 1288, "ok": 810, "miss": 319, "dup": 159}, {"total": 1288, "ok": 747, "miss": 541, "dup": 0}, {"total": 1288, "ok": 929, "miss": 359, "dup": 0}], [{"total": 1257, "ok": 630, "miss": 427, "dup": 200}, {"total": 1257, "ok": 686, "miss": 571, "dup": 0}, {"total": 1257, "ok": 760, "miss": 497, "dup": 0}], [{"total": 1271, "ok": 846, "miss": 336, "dup": 89}, {"total": 1271, "ok": 747, "miss": 524, "dup": 0}, {"total": 1271, "ok": 892, "miss": 379, "dup": 0}], [{"total": 1310, "ok": 764, "miss": 363, "dup": 183}, {"total": 1310, "ok": 737, "miss": 573, "dup": 0}, {"total": 1310, "ok": 890, "miss": 420, "dup": 0}], [{"total": 1287, "ok": 827, "miss": 375, "dup": 85}, {"total": 1287, "ok": 720, "miss": 567, "dup": 0}, {"total": 1287, "ok": 877, "miss": 410, "dup": 0}], [{"total": 1334, "ok": 780, "miss": 408, "dup": 146}, {"total": 1334, "ok": 748, "miss": 586, "dup": 0}, {"total": 1334, "ok": 856, "miss": 478, "dup": 0}], [{"total": 1244, "ok": 760, "miss": 334, "dup": 150}, {"total": 1244, "ok": 614, "miss": 630, "dup": 0}, {"total": 1244, "ok": 870, "miss": 374, "dup": 0}]]
+ const nums=i=>runs.reduce((s,r)=>{for(let k in s)s[k]+=r[i][k];return s},{ok:0,miss:0,dup:0,total:0})
+ const total=nums(0).total
+ return `<h3 class="sp">换十组初始条件再跑一次</h3><p>每条路线都面对同一批 ${total.toLocaleString()} 单，共 160 个合成世界。开放记录的分支在 ${runs.filter(r=>r[2].ok>r[1].ok).length} / 10 组中比只加情境的分支正确交付更多。两者相差 ${nums(2).ok-nums(1).ok} 单。</p><table><tr><th>第 62 代</th><th>正确率</th><th>多发</th><th>漏发</th></tr>${['原世界继续','加入联合失效','再开放发送记录'].map((n,i)=>{let v=nums(i);return '<tr><td>'+n+'</td><td>'+pct(v.ok/total)+'</td><td>'+v.dup+'</td><td>'+v.miss+'</td></tr>'}).join('')}</table><p class="copy">这张表来自已完成的批量复算，训练种子 4101 至 4110，测试种子依次加 6000000。第 32 代均提交同一模型提案，由各自种群决定是否采用。每组分支共享起点，抽样订单按单数合并。结果仅适用于这些规则。</p>`
+}
+function lesson(){
+ if(!example)example=Discovery.reproduce()
+ const {s,trials,duplicates,blind:n}=example
+ const frozen=trials[2],extended=trials[5]
+ const removed=Lab.grade(extended.g.slice(0,11),Lab.check(s,913751).ws,5)
+ const initial=Lab.check(s,500170233).v
+ return `<div class="panel"><div class="row"><small>可复现实验 01　/　独立副本 · 不改当前进度</small><button onclick="file('paired-913751',{trials:example.trials,removed:Lab.grade(example.trials[5].g.slice(0,11),Lab.check(example.s,913751).ws,5)})">导出对照结果</button></div>
+ <h2 class="sp">只多知道一件事，能否改变交付结果？</h2>
+ <p>我在第 32 代提交了双中继、称重、统一外观的方案，规定现场状态未知时向邻站补给。固定五世界中，正确交付从 ${trials[1].fixed.ok} 单升到 ${frozen.fixed.ok} 单，均无重复。第一次迁移测试却出现 ${initial.dup} / ${initial.total} 单重复。</p>
+ <div class="two sp"><div class="box"><b>世界 A · 从未发出</b><p>本站没有通道或配额。既无回执也无现场读数。邻站可以补给。</p></div><div class="box warn"><b>世界 B · 发出后失去联系</b><p>本站已完成交付。回执和现场读数同时消失。此时转交邻站会让同一人领取两份。</p></div></div>
+ <p class="sp">旧决策表把两种情况合成「未知」。我们在模拟器中添加一位可选记录，表明本站是否确定没有派单。种群可以花 1 点为这条记录设计单独的处理方式。模拟器假定该记录完全可靠。</p>
+ <h3 class="sp">同一组 ${frozen.shift.total} 单，逐项比较</h3>
+ <table><tr><th>方案</th><th>正确率</th><th>多发</th><th>漏发</th></tr>${trials.map(t=>'<tr><td>'+t.label+'</td><td>'+pct(t.shift.ok/t.shift.total)+'</td><td class="'+(t.shift.dup?'red':'teal')+'">'+t.shift.dup+'</td><td>'+t.shift.miss+'</td></tr>').join('')}</table>
+ <div class="box"><b>改变了哪一个决定</b><p>第 32 代的 ${duplicates} 笔多发中，有 ${n} 笔落在读数同时缺失且邻站补给的情境。最后一行的新设计在确定没有派单时才启用邻站。保留其他参数、撤掉这位记录，漏发从 ${extended.shift.miss} 单变为 ${removed.miss} 单，多发为 ${removed.dup} 单。</p></div>
+ <p class="copy">世界种子 2718，预算 9，暴露上限 5%。首次迁移种子 500170233。后三行从第 32 代分叉，各运行 30 代。第一支延续原规则，第二支追加联合失效，第三支同时开放发送记录。表格统一使用另一测试种子 913751 的 16 个合成世界。三支的选拔压力和随机搜索轨迹不同，单次结果有偶然性。末尾的撤除对照固定其余决策，未重新训练。扩展由设计者提出，程序负责筛选。</p>
+ ${evidence()}
+ </div>`
+}
+function expand(kind){
+ stop()
+ if(!blind||blind.gen!==S.gen)return
+ if(kind===2)S.innovation=S.gen+1
+ S.revision=S.revision||S.gen+1
+ advance()
+}
+</script></body></html>

@@ -1,0 +1,56 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "validation": {
+    "components": 1,
+    "states": 1,
+    "outputs": 1,
+    "connections": 0
+  },
+  "seen": {
+    "pairs": 960,
+    "public_match": 1,
+    "service_effect": 1,
+    "mean_effect_cost": 0.19999999999999754,
+    "materials": [
+      "copper",
+      "aluminum",
+      "ferrite",
+      "fr4",
+      "ceramic",
+      "titanium"
+    ],
+    "topologies": [
+      "coax",
+      "microstrip",
+      "cavity",
+      "twisted_pair",
+      "mesh"
+    ],
+    "attacks": [
+      "near_field_probe",
+      "thermal_gradient",
+      "conducted_injection",
+      "acoustic_modulation"
+    ]
+  },
+  "unseen": {
+    "pairs": 64,
+    "public_match": 1,
+    "service_effect": 1,
+    "mean_effect_cost": 0.1999999999999998,
+    "materials": [
+      "polyimide",
+      "graphene_composite"
+    ],
+    "topologies": [
+      "serpentine",
+      "split_ground"
+    ],
+    "attacks": [
+      "laser_thermal",
+      "adaptive_multichannel"
+    ]
+  },
+  "passed": true,
+  "claim": "未见材料、拓扑和攻击策略盲测只验证声明式合成机制的公共输出一致性和服务效果。"
+}

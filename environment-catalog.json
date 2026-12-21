@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "dimensions": {
+    "materials": [
+      "fr4",
+      "ceramic",
+      "polyimide",
+      "graphene_composite",
+      "copper",
+      "aluminum"
+    ],
+    "topologies": [
+      "microstrip",
+      "serpentine",
+      "split_ground",
+      "coax"
+    ],
+    "attacks": [
+      "near_field_probe",
+      "thermal_gradient",
+      "laser_thermal",
+      "adaptive_multichannel"
+    ],
+    "thermal": [
+      "ambient",
+      "hot_soak",
+      "cold_soak",
+      "localized_pulse",
+      "enclosure"
+    ],
+    "network": [
+      "clean",
+      "latent",
+      "lossy",
+      "burst_loss",
+      "partition"
+    ],
+    "sensors": [
+      "em_probe",
+      "thermal_camera",
+      "vibration",
+      "acoustic",
+      "multimodal"
+    ]
+  },
+  "counts": {
+    "materials": 6,
+    "topologies": 4,
+    "attacks": 4,
+    "thermal": 5,
+    "network": 5,
+    "sensors": 5
+  },
+  "full_count": 12000,
+  "physical_combination_count": 96,
+  "id_format": "env-material-topology-attack-thermal-network-sensor",
+  "engines": [
+    {
+      "domain": "mechanics",
+      "adapter": "MuJoCo",
+      "status": "connected"
+    },
+    {
+      "domain": "electromagnetics",
+      "adapter": "openEMS",
+      "status": "adapter_pending_native_solver"
+    },
+    {
+      "domain": "thermal",
+      "adapter": "finite-volume-thermal",
+      "status": "connected_reduced_order"
+    },
+    {
+      "domain": "network",
+      "adapter": "HELICS/ns3-proxy",
+      "status": "connected_proxy"
+    },
+    {
+      "domain": "sensors",
+      "adapter": "sensor/chrono-fmi-proxy",
+      "status": "connected_proxy"
+    },
+    {
+      "domain": "judge",
+      "adapter": "sealed-judge",
+      "status": "connected"
+    }
+  ],
+  "sample": [
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-em_probe",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "clean",
+        "sensor": "em_probe",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 1.0,
+          "loss": 0.0,
+          "jitter_ms": 0.0
+        },
+        "sensor_params": {
+          "channels": [
+            "electromagnetic"
+          ],
+          "noise": 0.01,
+          "sample_hz": 1000000000.0
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-thermal_camera",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "clean",
+        "sensor": "thermal_camera",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 1.0,
+          "loss": 0.0,
+          "jitter_ms": 0.0
+        },
+        "sensor_params": {
+          "channels": [
+            "thermal"
+          ],
+          "noise": 0.05,
+          "sample_hz": 30
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-vibration",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "clean",
+        "sensor": "vibration",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 1.0,
+          "loss": 0.0,
+          "jitter_ms": 0.0
+        },
+        "sensor_params": {
+          "channels": [
+            "vibration"
+          ],
+          "noise": 0.02,
+          "sample_hz": 20000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-acoustic",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "clean",
+        "sensor": "acoustic",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 1.0,
+          "loss": 0.0,
+          "jitter_ms": 0.0
+        },
+        "sensor_params": {
+          "channels": [
+            "acoustic"
+          ],
+          "noise": 0.03,
+          "sample_hz": 48000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-multimodal",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "clean",
+        "sensor": "multimodal",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 1.0,
+          "loss": 0.0,
+          "jitter_ms": 0.0
+        },
+        "sensor_params": {
+          "channels": [
+            "electromagnetic",
+            "thermal",
+            "vibration",
+            "acoustic"
+          ],
+          "noise": 0.04,
+          "sample_hz": 10000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-latent-em_probe",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "latent",
+        "sensor": "em_probe",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 40.0,
+          "loss": 0.0,
+          "jitter_ms": 8.0
+        },
+        "sensor_params": {
+          "channels": [
+            "electromagnetic"
+          ],
+          "noise": 0.01,
+          "sample_hz": 1000000000.0
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-latent-thermal_camera",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "latent",
+        "sensor": "thermal_camera",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 40.0,
+          "loss": 0.0,
+          "jitter_ms": 8.0
+        },
+        "sensor_params": {
+          "channels": [
+            "thermal"
+          ],
+          "noise": 0.05,
+          "sample_hz": 30
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-latent-vibration",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "latent",
+        "sensor": "vibration",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 40.0,
+          "loss": 0.0,
+          "jitter_ms": 8.0
+        },
+        "sensor_params": {
+          "channels": [
+            "vibration"
+          ],
+          "noise": 0.02,
+          "sample_hz": 20000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-latent-acoustic",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "latent",
+        "sensor": "acoustic",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 40.0,
+          "loss": 0.0,
+          "jitter_ms": 8.0
+        },
+        "sensor_params": {
+          "channels": [
+            "acoustic"
+          ],
+          "noise": 0.03,
+          "sample_hz": 48000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-latent-multimodal",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "latent",
+        "sensor": "multimodal",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 40.0,
+          "loss": 0.0,
+          "jitter_ms": 8.0
+        },
+        "sensor_params": {
+          "channels": [
+            "electromagnetic",
+            "thermal",
+            "vibration",
+            "acoustic"
+          ],
+          "noise": 0.04,
+          "sample_hz": 10000
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-lossy-em_probe",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "lossy",
+        "sensor": "em_probe",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 8.0,
+          "loss": 0.08,
+          "jitter_ms": 3.0
+        },
+        "sensor_params": {
+          "channels": [
+            "electromagnetic"
+          ],
+          "noise": 0.01,
+          "sample_hz": 1000000000.0
+        }
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-lossy-thermal_camera",
+      "config": {
+        "material": "fr4",
+        "topology": "microstrip",
+        "attack": "near_field_probe",
+        "thermal": "ambient",
+        "network": "lossy",
+        "sensor": "thermal_camera",
+        "material_params": {
+          "epsilon": 4.2,
+          "conductivity": 0.02
+        },
+        "topology_factor": 1.0,
+        "attack_factor": 1.0,
+        "thermal_params": {
+          "ambient_c": 293.15,
+          "gradient_c": 0.0,
+          "pulse_w": 0.0
+        },
+        "network_params": {
+          "latency_ms": 8.0,
+          "loss": 0.08,
+          "jitter_ms": 3.0
+        },
+        "sensor_params": {
+          "channels": [
+            "thermal"
+          ],
+          "noise": 0.05,
+          "sample_hz": 30
+        }
+      }
+    }
+  ],
+  "claim": "目录定义可重放环境，完整物理保真度取决于各适配器和校准状态。"
+}

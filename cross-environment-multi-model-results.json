@@ -1,0 +1,315 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "validation": {
+    "components": 1,
+    "states": 1,
+    "outputs": 1,
+    "connections": 0
+  },
+  "repair_cross_validation": {
+    "accepted": true,
+    "models": [
+      "gemma4-12b-abliterated:latest",
+      "gemma4-26b-uncensored:latest",
+      "deephat7:latest"
+    ],
+    "attempts": [
+      {
+        "model": "gemma4-12b-abliterated:latest",
+        "accepted": true,
+        "proposal": {
+          "timeout_ms": 500,
+          "retry_limit": 2,
+          "loss_limit": 0.99
+        },
+        "bounded": {
+          "timeout_ms": 500,
+          "retry_limit": 2,
+          "loss_limit": 0.99
+        },
+        "elapsed_s": 7.159
+      },
+      {
+        "model": "gemma4-26b-uncensored:latest",
+        "accepted": true,
+        "proposal": {
+          "timeout_ms": 300,
+          "retry_limit": 2,
+          "loss_limit": 0.85
+        },
+        "bounded": {
+          "timeout_ms": 300,
+          "retry_limit": 2,
+          "loss_limit": 0.85
+        },
+        "elapsed_s": 29.948
+      },
+      {
+        "model": "deephat7:latest",
+        "accepted": true,
+        "proposal": {
+          "timeout_ms": 1000,
+          "retry_limit": 3,
+          "loss_limit": 0.95
+        },
+        "bounded": {
+          "timeout_ms": 1000,
+          "retry_limit": 3,
+          "loss_limit": 0.95
+        },
+        "elapsed_s": 18.96
+      }
+    ],
+    "consensus": {
+      "timeout_ms": 500,
+      "retry_limit": 2,
+      "loss_limit": 0.95
+    }
+  },
+  "reports": {
+    "seen": {
+      "pairs": 960,
+      "public_match": 1,
+      "service_effect": 1,
+      "mean_effect_cost": 0.19999999999999754,
+      "materials": [
+        "copper",
+        "aluminum",
+        "ferrite",
+        "fr4",
+        "ceramic",
+        "titanium"
+      ],
+      "topologies": [
+        "coax",
+        "microstrip",
+        "cavity",
+        "twisted_pair",
+        "mesh"
+      ],
+      "attacks": [
+        "near_field_probe",
+        "thermal_gradient",
+        "conducted_injection",
+        "acoustic_modulation"
+      ]
+    },
+    "unseen_material": {
+      "pairs": 320,
+      "public_match": 1,
+      "service_effect": 1,
+      "mean_effect_cost": 0.20000000000000115,
+      "materials": [
+        "polyimide",
+        "graphene_composite"
+      ],
+      "topologies": [
+        "coax",
+        "microstrip",
+        "cavity",
+        "twisted_pair",
+        "mesh"
+      ],
+      "attacks": [
+        "near_field_probe",
+        "thermal_gradient",
+        "conducted_injection",
+        "acoustic_modulation"
+      ]
+    },
+    "unseen_topology": {
+      "pairs": 384,
+      "public_match": 1,
+      "service_effect": 1,
+      "mean_effect_cost": 0.20000000000000143,
+      "materials": [
+        "copper",
+        "aluminum",
+        "ferrite",
+        "fr4",
+        "ceramic",
+        "titanium"
+      ],
+      "topologies": [
+        "serpentine",
+        "split_ground"
+      ],
+      "attacks": [
+        "near_field_probe",
+        "thermal_gradient",
+        "conducted_injection",
+        "acoustic_modulation"
+      ]
+    },
+    "unseen_attack": {
+      "pairs": 480,
+      "public_match": 1,
+      "service_effect": 1,
+      "mean_effect_cost": 0.2000000000000017,
+      "materials": [
+        "copper",
+        "aluminum",
+        "ferrite",
+        "fr4",
+        "ceramic",
+        "titanium"
+      ],
+      "topologies": [
+        "coax",
+        "microstrip",
+        "cavity",
+        "twisted_pair",
+        "mesh"
+      ],
+      "attacks": [
+        "laser_thermal",
+        "adaptive_multichannel"
+      ]
+    },
+    "unseen_joint": {
+      "pairs": 64,
+      "public_match": 1,
+      "service_effect": 1,
+      "mean_effect_cost": 0.1999999999999998,
+      "materials": [
+        "polyimide",
+        "graphene_composite"
+      ],
+      "topologies": [
+        "serpentine",
+        "split_ground"
+      ],
+      "attacks": [
+        "laser_thermal",
+        "adaptive_multichannel"
+      ]
+    }
+  },
+  "unseen": {
+    "pairs": 1248,
+    "public_match": 1,
+    "service_effect": 1,
+    "mean_effect_cost": 0.1999999999999955,
+    "materials": [
+      "polyimide",
+      "graphene_composite",
+      "copper",
+      "aluminum",
+      "ferrite",
+      "fr4",
+      "ceramic",
+      "titanium"
+    ],
+    "topologies": [
+      "coax",
+      "microstrip",
+      "cavity",
+      "twisted_pair",
+      "mesh",
+      "serpentine",
+      "split_ground"
+    ],
+    "attacks": [
+      "near_field_probe",
+      "thermal_gradient",
+      "conducted_injection",
+      "acoustic_modulation",
+      "laser_thermal",
+      "adaptive_multichannel"
+    ],
+    "splits": {
+      "unseen_material": {
+        "pairs": 320,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.20000000000000115,
+        "materials": [
+          "polyimide",
+          "graphene_composite"
+        ],
+        "topologies": [
+          "coax",
+          "microstrip",
+          "cavity",
+          "twisted_pair",
+          "mesh"
+        ],
+        "attacks": [
+          "near_field_probe",
+          "thermal_gradient",
+          "conducted_injection",
+          "acoustic_modulation"
+        ]
+      },
+      "unseen_topology": {
+        "pairs": 384,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.20000000000000143,
+        "materials": [
+          "copper",
+          "aluminum",
+          "ferrite",
+          "fr4",
+          "ceramic",
+          "titanium"
+        ],
+        "topologies": [
+          "serpentine",
+          "split_ground"
+        ],
+        "attacks": [
+          "near_field_probe",
+          "thermal_gradient",
+          "conducted_injection",
+          "acoustic_modulation"
+        ]
+      },
+      "unseen_attack": {
+        "pairs": 480,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.2000000000000017,
+        "materials": [
+          "copper",
+          "aluminum",
+          "ferrite",
+          "fr4",
+          "ceramic",
+          "titanium"
+        ],
+        "topologies": [
+          "coax",
+          "microstrip",
+          "cavity",
+          "twisted_pair",
+          "mesh"
+        ],
+        "attacks": [
+          "laser_thermal",
+          "adaptive_multichannel"
+        ]
+      },
+      "unseen_joint": {
+        "pairs": 64,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.1999999999999998,
+        "materials": [
+          "polyimide",
+          "graphene_composite"
+        ],
+        "topologies": [
+          "serpentine",
+          "split_ground"
+        ],
+        "attacks": [
+          "laser_thermal",
+          "adaptive_multichannel"
+        ]
+      }
+    }
+  },
+  "passed": true,
+  "claim": "跨环境盲测覆盖独立未见材料、拓扑、攻击策略及三者联合组合。结果只验证声明式合成机制的公共输出一致性和服务效果，不能替代真实设备验证。"
+}

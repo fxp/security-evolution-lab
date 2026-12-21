@@ -1,0 +1,14 @@
+{
+  "status": "blocked_missing_measurements",
+  "passed": false,
+  "path": "/Users/fengxiaoping/Documents/ChatGPT/AI Buzzwords/security-evolution-lab/measured-data.csv",
+  "required_columns": [
+    "timestamp",
+    "force_n",
+    "velocity_mps",
+    "power_w",
+    "em_sensor_v",
+    "temperature_c"
+  ],
+  "note": "需要示波器/近场探头/热电偶或红外测温导出的实测 CSV，当前目录未发现实测文件。"
+}

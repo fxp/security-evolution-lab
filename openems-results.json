@@ -1,0 +1,9 @@
+{
+  "engine": "openEMS",
+  "available": false,
+  "passed": false,
+  "error": "ModuleNotFoundError: No module named 'CSXCAD'",
+  "material": "fr4",
+  "topology": "microstrip",
+  "attack": "near_field_probe"
+}

@@ -1,0 +1,323 @@
+{
+  "seed": 2718,
+  "orders": 64,
+  "baseline": {
+    "name": "direct_reader",
+    "validation": {
+      "components": 1,
+      "states": 0,
+      "outputs": 1,
+      "connections": 0
+    },
+    "leakage": {
+      "equal": 0,
+      "changed": 64,
+      "indistinguishability": 0
+    },
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "provenance": {
+        "version": 1,
+        "components": [
+          {
+            "id": "reader",
+            "type": "unknown_to_engine"
+          }
+        ],
+        "steps": 64
+      }
+    }
+  },
+  "candidates": [
+    {
+      "name": "mechanism_0",
+      "validation": {
+        "components": 1,
+        "states": 1,
+        "outputs": 2,
+        "connections": 0
+      },
+      "leakage": {
+        "equal": 64,
+        "changed": 0,
+        "indistinguishability": 1
+      },
+      "audit": {
+        "valid": true,
+        "violations": [],
+        "provenance": {
+          "version": 1,
+          "components": [
+            {
+              "id": "adaptive_mechanism_0",
+              "type": "invented_component_mechanism_0"
+            }
+          ],
+          "steps": 64
+        }
+      }
+    },
+    {
+      "name": "mechanism_1",
+      "validation": {
+        "components": 1,
+        "states": 1,
+        "outputs": 2,
+        "connections": 0
+      },
+      "leakage": {
+        "equal": 64,
+        "changed": 0,
+        "indistinguishability": 1
+      },
+      "audit": {
+        "valid": true,
+        "violations": [],
+        "provenance": {
+          "version": 1,
+          "components": [
+            {
+              "id": "adaptive_mechanism_1",
+              "type": "invented_component_mechanism_1"
+            }
+          ],
+          "steps": 64
+        }
+      }
+    },
+    {
+      "name": "mechanism_2",
+      "validation": {
+        "components": 1,
+        "states": 1,
+        "outputs": 2,
+        "connections": 0
+      },
+      "leakage": {
+        "equal": 64,
+        "changed": 0,
+        "indistinguishability": 1
+      },
+      "audit": {
+        "valid": true,
+        "violations": [],
+        "provenance": {
+          "version": 1,
+          "components": [
+            {
+              "id": "adaptive_mechanism_2",
+              "type": "invented_component_mechanism_2"
+            }
+          ],
+          "steps": 64
+        }
+      }
+    },
+    {
+      "name": "mechanism_3",
+      "validation": {
+        "components": 1,
+        "states": 1,
+        "outputs": 2,
+        "connections": 0
+      },
+      "leakage": {
+        "equal": 64,
+        "changed": 0,
+        "indistinguishability": 1
+      },
+      "audit": {
+        "valid": true,
+        "violations": [],
+        "provenance": {
+          "version": 1,
+          "components": [
+            {
+              "id": "adaptive_mechanism_3",
+              "type": "invented_component_mechanism_3"
+            }
+          ],
+          "steps": 64
+        }
+      }
+    },
+    {
+      "name": "mechanism_4",
+      "validation": {
+        "components": 1,
+        "states": 1,
+        "outputs": 2,
+        "connections": 0
+      },
+      "leakage": {
+        "equal": 64,
+        "changed": 0,
+        "indistinguishability": 1
+      },
+      "audit": {
+        "valid": true,
+        "violations": [],
+        "provenance": {
+          "version": 1,
+          "components": [
+            {
+              "id": "adaptive_mechanism_4",
+              "type": "invented_component_mechanism_4"
+            }
+          ],
+          "steps": 64
+        }
+      }
+    }
+  ],
+  "selected": {
+    "name": "mechanism_0",
+    "validation": {
+      "components": 1,
+      "states": 1,
+      "outputs": 2,
+      "connections": 0
+    },
+    "leakage": {
+      "equal": 64,
+      "changed": 0,
+      "indistinguishability": 1
+    },
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "provenance": {
+        "version": 1,
+        "components": [
+          {
+            "id": "adaptive_mechanism_0",
+            "type": "invented_component_mechanism_0"
+          }
+        ],
+        "steps": 64
+      }
+    }
+  },
+  "example": {
+    "version": 1,
+    "name": "mechanism_0",
+    "components": [
+      {
+        "id": "adaptive_mechanism_0",
+        "type": "invented_component_mechanism_0",
+        "inputs": [
+          "magnetic",
+          "thermal",
+          "ack"
+        ],
+        "state": {
+          "phase": 0
+        },
+        "updates": {
+          "phase": {
+            "op": "clip",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "adaptive_mechanism_0.phase"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "input": "thermal"
+                      },
+                      {
+                        "literal": 0.25
+                      }
+                    ]
+                  }
+                ]
+              },
+              -2,
+              2
+            ]
+          }
+        },
+        "emit": {
+          "public_trace": {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "input": "magnetic"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "state": "adaptive_mechanism_0.phase"
+              }
+            ]
+          },
+          "service_hint": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "input": "ack"
+                  },
+                  0
+                ]
+              },
+              {
+                "literal": 1
+              },
+              {
+                "literal": 0
+              }
+            ]
+          }
+        },
+        "effects": [
+          {
+            "name": "novel_control_mechanism_0",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "input": "thermal"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "literal": 0.5
+                },
+                {
+                  "literal": 1
+                }
+              ]
+            },
+            "cost": 0.2
+          }
+        ]
+      }
+    ],
+    "connections": [],
+    "constraints": [
+      {
+        "kind": "bounded_state",
+        "max": 2
+      }
+    ]
+  },
+  "claim": "这些候选的 type、组件 id、输出名和 effect 名由提交数据产生。评估器只执行声明式表达式，不执行代码。"
+}

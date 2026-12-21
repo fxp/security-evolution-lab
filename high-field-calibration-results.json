@@ -1,0 +1,58 @@
+{
+  "engine": "reduced Maxwell FDTD + finite-volume heat",
+  "grid": {
+    "em": [
+      64,
+      64
+    ],
+    "thermal": [
+      32,
+      32
+    ],
+    "em_dx_m": 0.01,
+    "thermal_dx_m": 0.002,
+    "em_dt_s": 2.2407216199121995e-11,
+    "thermal_dt_s": 0.047487654320987664
+  },
+  "checks": {
+    "finite": true,
+    "cfl": true,
+    "thermal_stable": true,
+    "heat_nonnegative": true,
+    "temperature_max": 299.354717513458,
+    "temperature_min": 293.15
+  },
+  "thermal": {
+    "input_j": 3.4476037037037157,
+    "stored_j": 0.8072901228662306,
+    "stored_fraction": 0.999999999268466,
+    "boundary_loss_allowed": true
+  },
+  "blind": [
+    {
+      "electromagnetic": 0.0016770309524443685,
+      "thermal_rise": 1.7194741025455755,
+      "em_energy": 3.670249339893419e-05,
+      "heat_input": 0.959250617283952,
+      "steps_em": 288,
+      "steps_thermal": 100
+    },
+    {
+      "electromagnetic": 0.007569960579297398,
+      "thermal_rise": 5.303701827755106,
+      "em_energy": 3.4233521656567514e-05,
+      "heat_input": 1.7380481481481531,
+      "steps_em": 384,
+      "steps_thermal": 140
+    },
+    {
+      "electromagnetic": 0.00763385642880516,
+      "thermal_rise": 11.469208763556992,
+      "em_energy": 2.071760727471607e-05,
+      "heat_input": 3.4476037037037157,
+      "steps_em": 480,
+      "steps_thermal": 180
+    }
+  ],
+  "passed": true
+}

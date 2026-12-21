@@ -1,0 +1,51 @@
+{
+  "engine": "MuJoCo",
+  "version": "4.2.0",
+  "calibration": {
+    "analytic_time": 0.3192754284070505,
+    "measured_time": 0.318,
+    "time_error": 0.0012754284070504718,
+    "height": 0.49929759999999956,
+    "velocity": -3.1293899999999946,
+    "candidates": [
+      {
+        "gravity": 9.5,
+        "time_error": 0.0037245715929495327
+      },
+      {
+        "gravity": 9.81,
+        "time_error": 0.0012754284070504718
+      },
+      {
+        "gravity": 10.2,
+        "time_error": 0.007275428407050477
+      }
+    ],
+    "selected": {
+      "gravity": 9.81,
+      "time_error": 0.0012754284070504718
+    }
+  },
+  "train": {
+    "forces": [
+      0.2,
+      0.6,
+      1.0,
+      1.4
+    ],
+    "position_rmse": 0.0,
+    "velocity_rmse": 0.0
+  },
+  "blind": {
+    "forces": [
+      0.35,
+      0.85,
+      1.25,
+      1.75
+    ],
+    "position_rmse": 0.0,
+    "velocity_rmse": 0.0,
+    "passed": true
+  },
+  "rule": "A candidate passes only when calibration is below 0.01 s and held-out position RMSE is below 0.01."
+}

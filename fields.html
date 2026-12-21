@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群岛 · 看不见的货道</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#183e3c;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1140px,93%);margin:auto;padding:20px 0 60px}header,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:14px;border-bottom:1px solid #ccd6cd}a{color:#136958}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,38px);margin-top:20px}h2{font-size:19px}p{color:#476560}small,header{font:600 13px/1.6 ui-monospace,monospace}.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px;margin-top:16px}section,details{background:#fffef8;border-radius:14px;border:1px solid #d5dfd6;padding:20px}section.dark{color:#ecfff5;background:#11343b;border:none}.dark p{color:#c6dbd8;font-size:14px}button{font:inherit;font-size:14px;background:#fffef8;color:inherit;border:1px solid #b1c6ba;border-radius:7px;cursor:pointer;padding:8px 13px}button:hover,button[aria-pressed=true]{color:white;background:#126b5c}button:focus-visible,input:focus-visible{outline:3px solid #e39a45}.tools{justify-content:flex-start;margin-top:18px}.graphs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}svg{display:block;width:100%;overflow:visible}figure{margin:0}figcaption{text-align:center;font-weight:650}.scores{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #426167;margin-top:15px;padding-top:14px;gap:10px}.scores b{display:block;font:600 clamp(22px,3.1vw,36px)/1.3 ui-monospace,monospace;color:#9ae6c4}.scores div:last-child b{color:#ffc386}input{accent-color:#167660;width:100%;margin:8px 0 17px}label{font-size:15px;font-weight:600}output{font:600 15px ui-monospace,monospace;color:#176a5a}aside{padding:14px;background:#edf3eb;border-radius:8px;font-size:15px}details{margin-top:16px}summary{font-weight:650;cursor:pointer}details p{margin-top:10px}#note{margin-top:15px} @media(max-width:770px){.grid{grid-template-columns:1fr}section{padding:15px}.graphs{gap:5px}.scores{font-size:13px}.tools{gap:6px}button{padding:7px 9px}}
+</style>
+<main>
+<header><span>◢　群岛　/　物理观察实验 01</span><a href="index.html">返回安全演化实验场 ↗</a></header>
+<h1>外包装一样，货道还分得出来吗？</h1>
+<p>同一座无人站，同一笔成功交付。两种商品都装在白盒里，分别由 A、B 两条货道送出。我们只改变货道，比较公共区域能观察到的差异。</p>
+<div class="tools" id="presets"><button>同源背景</button><button>独立背景</button><button>读数有误差</button><button>两条货道动作相同</button></div>
+<div class="grid">
+<section class="dark"><div class="line"><h2>公共区域的观测分布</h2><small id="count"></small></div>
+<div class="graphs"><figure><figcaption style="color:#9ae6c4">世界 A</figcaption><div id="plotA"></div></figure><figure><figcaption style="color:#ffc386">世界 B</figcaption><div id="plotB"></div></figure></div>
+<p>横轴为电磁读数，纵轴为声音读数。每个格子代表一种可能的组合，面积越大越常见。两个世界共用同一比例尺。</p>
+<div class="scores" aria-live="polite"><div>仅电磁差异<b id="em"></b></div><div>仅声音差异<b id="ac"></b></div><div>联合差异<b id="both"></b></div></div>
+<p id="note">差异用总变差距离表示。0 表示分布相同，1 表示没有重叠。数值只描述这个合成世界中两种分布的差异。</p>
+</section>
+<section><h2>改变环境假设</h2><p style="margin:8px 0 16px">假设附近的风机同时影响电磁和声音背景，货道动作只影响电磁读数。</p>
+<label class="line" for="load">两条货道的电磁差值 <output id="vl"></output></label><input type="range" min="0" max="3" id="load" value="1">
+<label class="line" for="couple">背景来自同一台风机的概率 <output id="vc"></output></label><input type="range" min="0" max="100" step="5" id="couple" value="100">
+<label class="line" for="noise">各通道的独立读数误差 <output id="vn"></output></label><input type="range" min="0" max="2" id="noise" value="0">
+<aside id="finding" aria-live="polite"></aside>
+<p style="margin-top:14px;font-size:14px">仅使用无量纲合成读数。所有状态均已枚举，未接入传感器，也未求解真实电磁场。此页独立运行，不影响群岛的演化评分。</p>
+</section></div>
+<details><summary>查看模型、计算方法与局限</summary>
+<p>风机负载 U 在 0、1、2、3 之间等概率取值。电磁读数为 U 加上货道偏移和独立误差。A 的偏移为 0，B 的偏移为滑块设定值。声音背景按给定概率取 U，否则独立抽取相同分布的 V。每个通道再分别加上均匀整数误差。背景相同的意思是共用同一个负载变量，两种读数并无共同物理单位。</p>
+<p>对每个世界枚举所有可能读数及其概率。总变差距离等于各格概率差绝对值之和的一半。只考虑一种读数时先把另一维的概率加总。分布不同表示这个模型中存在可区分信息，无法直接推出实地泄漏或现实风险大小。</p>
+<p>本实验假定包装、公开消息、交付次数、时间均相同。两个世界动作相同的预设是负对照。实际设计必须额外核算统一动作的能耗和延迟，检验其他通道。有关信息流的概念见 <a href="https://www.cs.cornell.edu/courses/cs5430/2017sp/l/25-ifc/notes.pdf">Cornell 信息流控制讲义</a>。需要三维场传播时可另行评估 <a href="https://docs.openems.de/en/stable/intro.html">openEMS</a>。</p></details>
+</main>
+<script>
+function distribution(delta,p,n){
+ const joint=new Map(),em=new Map(),ac=new Map()
+ function add(m,k,w){if(w>0)m.set(k,(m.get(k)||0)+w)}
+ for(let u=0;u<4;u++)for(let v=0;v<4;v++)for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
+  const w=((u===v?p/4:0)+(1-p)/16)/(2*n+1)**2,x=u+delta+i,y=v+j
+  add(joint,x+','+y,w);add(em,x,w);add(ac,y,w)
+ }
+ return {joint,em,ac}
+}
+function distance(a,b){let v=0;for(let k of new Set([...a.keys(),...b.keys()]))v+=Math.abs((a.get(k)||0)-(b.get(k)||0));return v/2}
+const el=id=>document.getElementById(id)
+function chart(m,d,n,col,peak){
+ const cols=4+d+2*n,rows=4+2*n,step=Math.min(235/cols,192/rows),left=148-(cols-1)*step/2,top=105+(rows-1)*step/2
+ let s='<svg role="img" aria-label="联合读数分布，共 '+m.size+' 种可能组合" viewBox="0 0 280 238" fill="#c4d8d7" font-size="13" text-anchor="middle">'
+ for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){
+ const x=left+a*step,y=top-b*step,v=m.get((a-n)+','+(b-n))||0
+ s+='<rect x="'+(x-step*.47)+'" y="'+(y-step*.47)+'" width="'+(step*.94)+'" height="'+(step*.94)+'" rx="3" fill="#20454d"/>'
+ if(v)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(step*.39*Math.sqrt(v/peak))+'" fill="'+col+'"><title>电磁 '+(a-n)+'，声音 '+(b-n)+'，概率 '+(100*v).toFixed(2)+'%</title></circle>'
+ if(!a)s+='<text x="'+(left-step*.5-12)+'" y="'+(y+4)+'">'+(b-n)+'</text>'
+ if(!b)s+='<text x="'+x+'" y="'+(top+step*.5+16)+'">'+(a-n)+'</text>'
+ }
+ return s+'</svg>'
+}
+const controls=['load','couple','noise'],presets=[[1,100,0],[1,0,0],[1,100,1],[0,100,0]],buttons=Array.from(el('presets').children)
+function draw(){
+ const vals=controls.map(id=>Number(el(id).value)),[d,c,n]=vals,A=distribution(0,c/100,n),B=distribution(d,c/100,n)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(vals.join()===presets[i].join())))
+ el('vl').textContent=d+' 格';el('vc').textContent=c+'%';el('vn').textContent=n?'±'+n+' 格':'无'
+ const peak=Math.max(...A.joint.values(),...B.joint.values())
+ el('plotA').innerHTML=chart(A.joint,d,n,'#9ae6c4',peak);el('plotB').innerHTML=chart(B.joint,d,n,'#ffc386',peak)
+ el('count').textContent='每个世界 '+A.joint.size+' 种组合'
+ let [e,a,j]=['em','ac','joint'].map(k=>distance(A[k],B[k]))
+ for(let [id,v] of [['em',e],['ac',a],['both',j]])el(id).textContent=v.toFixed(3)
+ el('finding').textContent=!d?'负对照通过。两条货道在模型中产生相同的物理动作，两种分布完全重合。':j>e+1e-8?'声音本身没有透露货道，但它反映了电磁读数中有多少来自背景。把两种观察放在一起，差异从 '+e.toFixed(3)+' 增至 '+j.toFixed(3)+'。':'此时声音没有提供额外的区分信息。试试「同源背景」，再比较两张图。'
+}
+buttons.forEach((b,i)=>b.onclick=()=>{controls.forEach((id,k)=>el(id).value=presets[i][k]);draw()})
+controls.forEach(id=>el(id).oninput=draw);draw()
+</script></html>

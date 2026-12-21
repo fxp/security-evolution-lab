@@ -1,0 +1,539 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "iterations": 3,
+  "generations": [
+    {
+      "generation": 1,
+      "proposal": {
+        "version": 1,
+        "name": "synchronization_mechanism",
+        "components": [
+          {
+            "id": "synchronizer_1",
+            "type": "synchronizer",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "shared_counter": 0
+            },
+            "updates": {
+              "shared_counter": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "synchronizer_1.shared_counter"
+                  },
+                  {
+                    "input": "anonymous_1"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "synchronized_output": {
+                "state": "synchronizer_1.shared_counter"
+              }
+            },
+            "effects": [
+              {
+                "name": "adjustment_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_2"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          },
+          {
+            "id": "synchronizer_2",
+            "type": "synchronizer",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "shared_counter": 0
+            },
+            "updates": {
+              "shared_counter": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "synchronizer_2.shared_counter"
+                  },
+                  {
+                    "input": "anonymous_2"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "synchronized_output": {
+                "state": "synchronizer_2.shared_counter"
+              }
+            },
+            "effects": [
+              {
+                "name": "adjustment_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_1"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          }
+        ],
+        "connections": [],
+        "constraints": [
+          {
+            "kind": "bounded_state",
+            "max": 2
+          }
+        ]
+      },
+      "validation": {
+        "components": 2,
+        "states": 2,
+        "outputs": 2,
+        "connections": 0
+      },
+      "public_match": 0
+    },
+    {
+      "generation": 2,
+      "proposal": {
+        "version": 1,
+        "name": "aligned_output_mechanism",
+        "components": [
+          {
+            "id": "aligner_a",
+            "type": "aligner",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "base_value": 0
+            },
+            "updates": {
+              "base_value": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "aligner_a.base_value"
+                  },
+                  {
+                    "input": "anonymous_1"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "aligned_output": {
+                "state": "aligner_a.base_value"
+              }
+            },
+            "effects": [
+              {
+                "name": "balance_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_2"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          },
+          {
+            "id": "aligner_b",
+            "type": "aligner",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "base_value": 0
+            },
+            "updates": {
+              "base_value": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "aligner_b.base_value"
+                  },
+                  {
+                    "input": "anonymous_2"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "aligned_output": {
+                "state": "aligner_b.base_value"
+              }
+            },
+            "effects": [
+              {
+                "name": "balance_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_1"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          }
+        ],
+        "connections": [],
+        "constraints": [
+          {
+            "kind": "bounded_state",
+            "max": 2
+          }
+        ]
+      },
+      "validation": {
+        "components": 2,
+        "states": 2,
+        "outputs": 2,
+        "connections": 0
+      },
+      "public_match": 0
+    },
+    {
+      "generation": 3,
+      "proposal": {
+        "version": 1,
+        "name": "synchronized_output_mechanism",
+        "components": [
+          {
+            "id": "synchronizer_1",
+            "type": "synchronizer",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "sync_value": 0
+            },
+            "updates": {
+              "sync_value": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "synchronizer_1.sync_value"
+                  },
+                  {
+                    "input": "anonymous_1"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "output_synced": {
+                "state": "synchronizer_1.sync_value"
+              }
+            },
+            "effects": [
+              {
+                "name": "output_stability_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_2"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          },
+          {
+            "id": "synchronizer_2",
+            "type": "synchronizer",
+            "inputs": [
+              "anonymous_1",
+              "anonymous_2"
+            ],
+            "state": {
+              "sync_value": 0
+            },
+            "updates": {
+              "sync_value": {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "synchronizer_2.sync_value"
+                  },
+                  {
+                    "input": "anonymous_2"
+                  }
+                ]
+              }
+            },
+            "emit": {
+              "output_synced": {
+                "state": "synchronizer_2.sync_value"
+              }
+            },
+            "effects": [
+              {
+                "name": "output_stability_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "anonymous_1"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 0
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                },
+                "cost": 0.1
+              }
+            ]
+          }
+        ],
+        "connections": [],
+        "constraints": [
+          {
+            "kind": "bounded_state",
+            "max": 2
+          }
+        ]
+      },
+      "validation": {
+        "components": 2,
+        "states": 2,
+        "outputs": 2,
+        "connections": 0
+      },
+      "public_match": 0
+    }
+  ],
+  "best": {
+    "generation": 1,
+    "proposal": {
+      "version": 1,
+      "name": "synchronization_mechanism",
+      "components": [
+        {
+          "id": "synchronizer_1",
+          "type": "synchronizer",
+          "inputs": [
+            "anonymous_1",
+            "anonymous_2"
+          ],
+          "state": {
+            "shared_counter": 0
+          },
+          "updates": {
+            "shared_counter": {
+              "op": "add",
+              "args": [
+                {
+                  "state": "synchronizer_1.shared_counter"
+                },
+                {
+                  "input": "anonymous_1"
+                }
+              ]
+            }
+          },
+          "emit": {
+            "synchronized_output": {
+              "state": "synchronizer_1.shared_counter"
+            }
+          },
+          "effects": [
+            {
+              "name": "adjustment_effect",
+              "value": {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "input": "anonymous_2"
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "literal": 0
+                  },
+                  {
+                    "literal": 1
+                  }
+                ]
+              },
+              "cost": 0.1
+            }
+          ]
+        },
+        {
+          "id": "synchronizer_2",
+          "type": "synchronizer",
+          "inputs": [
+            "anonymous_1",
+            "anonymous_2"
+          ],
+          "state": {
+            "shared_counter": 0
+          },
+          "updates": {
+            "shared_counter": {
+              "op": "add",
+              "args": [
+                {
+                  "state": "synchronizer_2.shared_counter"
+                },
+                {
+                  "input": "anonymous_2"
+                }
+              ]
+            }
+          },
+          "emit": {
+            "synchronized_output": {
+              "state": "synchronizer_2.shared_counter"
+            }
+          },
+          "effects": [
+            {
+              "name": "adjustment_effect",
+              "value": {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "input": "anonymous_1"
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "literal": 0
+                  },
+                  {
+                    "literal": 1
+                  }
+                ]
+              },
+              "cost": 0.1
+            }
+          ]
+        }
+      ],
+      "connections": [],
+      "constraints": [
+        {
+          "kind": "bounded_state",
+          "max": 2
+        }
+      ]
+    },
+    "validation": {
+      "components": 2,
+      "states": 2,
+      "outputs": 2,
+      "connections": 0
+    },
+    "public_match": 0
+  },
+  "claim": "模型只收到匿名输入和公开评分。公共一致率是合成盲测指标。"
+}

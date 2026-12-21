@@ -1,0 +1,191 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "valid": true,
+  "prompt_version": 3,
+  "proposal": {
+    "version": 1,
+    "name": "audit_sync_mechanism",
+    "components": [
+      {
+        "id": "state_aggregator",
+        "type": "state_aggregator",
+        "inputs": [
+          "anonymous_a",
+          "service_request"
+        ],
+        "state": {
+          "internal_state": 0
+        },
+        "updates": {
+          "internal_state": {
+            "op": "clip",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "state": "state_aggregator.internal_state"
+                  },
+                  {
+                    "input": "anonymous_a"
+                  }
+                ]
+              },
+              0,
+              3
+            ]
+          }
+        },
+        "emit": {
+          "public_output": {
+            "literal": 0
+          }
+        },
+        "effects": [
+          {
+            "name": "service_effect",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "input": "service_request"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "literal": 1
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            "cost": 0.2
+          }
+        ]
+      }
+    ],
+    "connections": [],
+    "constraints": [
+      {
+        "kind": "bounded_state",
+        "max": 3
+      }
+    ]
+  },
+  "validation": {
+    "components": 1,
+    "states": 1,
+    "outputs": 1,
+    "connections": 0
+  },
+  "blind": {
+    "pairs": 128,
+    "public_match": 1,
+    "service_effect": 1,
+    "passed": true
+  },
+  "generations": [
+    {
+      "generation": 1,
+      "proposal": {
+        "version": 1,
+        "name": "audit_sync_mechanism",
+        "components": [
+          {
+            "id": "state_aggregator",
+            "type": "state_aggregator",
+            "inputs": [
+              "anonymous_a",
+              "service_request"
+            ],
+            "state": {
+              "internal_state": 0
+            },
+            "updates": {
+              "internal_state": {
+                "op": "clip",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "state": "state_aggregator.internal_state"
+                      },
+                      {
+                        "input": "anonymous_a"
+                      }
+                    ]
+                  },
+                  0,
+                  3
+                ]
+              }
+            },
+            "emit": {
+              "public_output": {
+                "literal": 0
+              }
+            },
+            "effects": [
+              {
+                "name": "service_effect",
+                "value": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "input": "service_request"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "literal": 1
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                "cost": 0.2
+              }
+            ]
+          }
+        ],
+        "connections": [],
+        "constraints": [
+          {
+            "kind": "bounded_state",
+            "max": 3
+          }
+        ]
+      },
+      "result": {
+        "validation": {
+          "components": 1,
+          "states": 1,
+          "outputs": 1,
+          "connections": 0
+        },
+        "pairs": 128,
+        "environments": [
+          "thermal-a",
+          "thermal-b",
+          "em-a",
+          "em-b"
+        ],
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.19999999999999954,
+        "pass": true
+      }
+    }
+  ]
+}

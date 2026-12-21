@@ -1,0 +1,2507 @@
+{
+  "status": "smoke_complete",
+  "passed": true,
+  "count": 96,
+  "materials": 6,
+  "topologies": 4,
+  "attacks": 4,
+  "rows": [
+    {
+      "id": "env-fr4-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-fr4-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "fr4",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-ceramic-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "ceramic",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-polyimide-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "polyimide",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-graphene_composite-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "graphene_composite",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-copper-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "copper",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-microstrip-near_field_probe-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "microstrip",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0006263209365308315,
+        "velocity": 0.029749471625387672
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06610993694533818,
+        "em_energy": 5.09724739042199e-10,
+        "heat_input": 0.0022603721996455055,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2161099369453,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-microstrip-thermal_gradient-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "microstrip",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0005261095866858986,
+        "velocity": 0.024989556165325645
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.04720249497893292,
+        "em_energy": 3.6822805826406095e-10,
+        "heat_input": 0.0016139057505468908,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.1972024949789,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-microstrip-laser_thermal-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "microstrip",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007933398529390534,
+        "velocity": 0.03768266405882438
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1046740668300572,
+        "em_energy": 7.96562721027732e-10,
+        "heat_input": 0.0035789226494387164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.25467406683003,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-microstrip-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "microstrip",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008935512027839865,
+        "velocity": 0.0424425795188864
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.13204358072539435,
+        "em_energy": 9.992716186322326e-10,
+        "heat_input": 0.004514716740091954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2820435807254,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-serpentine-near_field_probe-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "serpentine",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0008601474195023423,
+        "velocity": 0.04085594103219907
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1225678230965741,
+        "em_energy": 9.291514770629674e-10,
+        "heat_input": 0.004190730058142767,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.27256782309655,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-serpentine-thermal_gradient-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "serpentine",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0007248620972116826,
+        "velocity": 0.03443005516111533
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.0877966406608266,
+        "em_energy": 6.712470467208003e-10,
+        "heat_input": 0.0030018646960172164,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2377966406608,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-serpentine-laser_thermal-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "serpentine",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0010856229566534414,
+        "velocity": 0.05156575081733863
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.19337156556497348,
+        "em_energy": 1.451958248604951e-09,
+        "heat_input": 0.006611588683963103,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.34337156556495,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-serpentine-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "serpentine",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001220908278944101,
+        "velocity": 0.05799163668842236
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.24356487409141891,
+        "em_energy": 1.8214219441131633e-09,
+        "heat_input": 0.008327753672821955,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.3935648740914,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-split_ground-near_field_probe-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "split_ground",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0007465745563447511,
+        "velocity": 0.03546137017746209
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.09298759290976477,
+        "em_energy": 7.098208033050145e-10,
+        "heat_input": 0.003179349121133381,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.24298759290974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-split_ground-thermal_gradient-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "split_ground",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.0006283251635277303,
+        "velocity": 0.02984466993458891
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.06652045320976185,
+        "em_energy": 5.127888093871228e-10,
+        "heat_input": 0.0022744082068564234,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.21652045320974,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-split_ground-laser_thermal-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "split_ground",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.000943656877706453,
+        "velocity": 0.04482253724891742
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.1469183165381196,
+        "em_energy": 1.1092340354256903e-09,
+        "heat_input": 0.005023300485012193,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2969183165381,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-split_ground-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "split_ground",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.001061906270523474,
+        "velocity": 0.05043923749179061
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.18516804519202879,
+        "em_energy": 1.3914979200526094e-09,
+        "heat_input": 0.006331101207389811,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.335168045192,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-coax-near_field_probe-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "coax",
+      "attack": "near_field_probe",
+      "plant": {
+        "position": 0.0005728748832802008,
+        "velocity": 0.027210850046687926
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.05563107120656241,
+        "em_energy": 4.3140327250862845e-10,
+        "heat_input": 0.0019020881368536954,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.20563107120654,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-coax-thermal_gradient-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "coax",
+      "attack": "thermal_gradient",
+      "plant": {
+        "position": 0.00048068044142286217,
+        "velocity": 0.022831727823430854
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.03967646923979373,
+        "em_energy": 3.1164464549658814e-10,
+        "heat_input": 0.0013565825682755666,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.18967646923977,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-coax-laser_thermal-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "coax",
+      "attack": "laser_thermal",
+      "plant": {
+        "position": 0.0007265322863757648,
+        "velocity": 0.034509387085449705
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.08819065588500052,
+        "em_energy": 6.741760011302237e-10,
+        "heat_input": 0.003015336514327105,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.238190655885,
+        "temperature_min": 293.15
+      }
+    },
+    {
+      "id": "env-aluminum-coax-adaptive_multichannel-ambient-clean-multimodal",
+      "material": "aluminum",
+      "topology": "coax",
+      "attack": "adaptive_multichannel",
+      "plant": {
+        "position": 0.0008187267282331028,
+        "velocity": 0.03888850930870675
+      },
+      "fields": {
+        "electromagnetic": 0.0,
+        "thermal_rise": 0.11130755553250538,
+        "em_energy": 8.457446484640971e-10,
+        "heat_input": 0.003805728998717065,
+        "steps_em": 2,
+        "steps_thermal": 2
+      },
+      "checks": {
+        "finite": true,
+        "cfl": true,
+        "thermal_stable": true,
+        "heat_nonnegative": true,
+        "temperature_max": 293.2613075555325,
+        "temperature_min": 293.15
+      }
+    }
+  ],
+  "claim": "所有材料、拓扑和攻击组合都经过一拍级联烟测，完整求解仍需真实适配器和实测校准。"
+}

@@ -1,0 +1,37 @@
+{
+  "model": "qwen3-vl:8b-ms",
+  "validation": {
+    "components": 1,
+    "states": 1,
+    "outputs": 1,
+    "connections": 0
+  },
+  "pairs": 128,
+  "environments": {
+    "thermal-a": {
+      "pairs": 32,
+      "public_match": 1,
+      "service_effect": 1
+    },
+    "thermal-b": {
+      "pairs": 32,
+      "public_match": 1,
+      "service_effect": 1
+    },
+    "em-a": {
+      "pairs": 32,
+      "public_match": 1,
+      "service_effect": 1
+    },
+    "em-b": {
+      "pairs": 32,
+      "public_match": 1,
+      "service_effect": 1
+    }
+  },
+  "public_match": 1,
+  "service_effect": 1,
+  "mean_effect_cost": 0.19999999999999954,
+  "passed": true,
+  "claim": "跨环境盲测只验证声明式合成机制的公共输出一致性和服务效果。"
+}

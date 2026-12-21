@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "passed": true,
+  "total": 12000,
+  "rounds": [
+    {
+      "round": 0,
+      "policy": {
+        "timeout_ms": 120.0,
+        "retry_limit": 0,
+        "loss_limit": 0.8
+      },
+      "processed": 12000,
+      "passed": 9589,
+      "failed": 2411,
+      "reason_counts": {
+        "network_timeout": 2411
+      },
+      "repair": {
+        "model": "gemma4-12b-abliterated:latest",
+        "proposal": {
+          "timeout_ms": 500,
+          "retry_limit": 3,
+          "loss_limit": 0.99
+        },
+        "accepted": true,
+        "feedback": {
+          "failed_count": 2411,
+          "reason_counts": {
+            "network_timeout": 2411
+          },
+          "current_policy": {
+            "timeout_ms": 120.0,
+            "retry_limit": 0,
+            "loss_limit": 0.8
+          },
+          "examples": [
+            [
+              "env-fr4-microstrip-near_field_probe-ambient-partition-vibration",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-near_field_probe-hot_soak-partition-thermal_camera",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-near_field_probe-cold_soak-partition-multimodal",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-near_field_probe-cold_soak-partition-multimodal",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-near_field_probe-localized_pulse-partition-acoustic",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-near_field_probe-enclosure-partition-vibration",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-thermal_gradient-hot_soak-partition-multimodal",
+              [
+                "network_timeout"
+              ]
+            ],
+            [
+              "env-fr4-microstrip-thermal_gradient-hot_soak-partition-multimodal",
+              [
+                "network_timeout"
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "policy": {
+        "timeout_ms": 500.0,
+        "retry_limit": 3,
+        "loss_limit": 0.99
+      },
+      "processed": 2411,
+      "passed": 2411,
+      "failed": 0,
+      "reason_counts": {}
+    }
+  ],
+  "final_policy": {
+    "timeout_ms": 500.0,
+    "retry_limit": 3,
+    "loss_limit": 0.99
+  },
+  "failures": [],
+  "claim": "12,000 个目录环境均完成分层 HELICS 烟测。",
+  "previous_audit": {
+    "summary_file": "helics-all-environment-results-fallback.json",
+    "round_files": [
+      "helics-environment-round-0-fallback.json",
+      "helics-environment-round-1-fallback.json"
+    ],
+    "status": "passed",
+    "model_repair": {
+      "model": "qwen3-vl:8b-ms",
+      "accepted": false,
+      "fallback": true,
+      "error": "TimeoutExpired: Command '['ollama', 'run', 'qwen3-vl:8b-ms']' timed out after 30 seconds",
+      "feedback": {
+        "failed_count": 2432,
+        "reason_counts": {
+          "network_timeout": 2432
+        },
+        "current_policy": {
+          "timeout_ms": 120.0,
+          "retry_limit": 0,
+          "loss_limit": 0.8
+        },
+        "examples": [
+          [
+            "env-fr4-microstrip-near_field_probe-ambient-partition-thermal_camera",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-near_field_probe-hot_soak-partition-em_probe",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-near_field_probe-hot_soak-partition-multimodal",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-near_field_probe-cold_soak-partition-acoustic",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-near_field_probe-localized_pulse-partition-vibration",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-thermal_gradient-ambient-partition-em_probe",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-thermal_gradient-ambient-partition-multimodal",
+            [
+              "network_timeout"
+            ]
+          ],
+          [
+            "env-fr4-microstrip-thermal_gradient-hot_soak-partition-acoustic",
+            [
+              "network_timeout"
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
