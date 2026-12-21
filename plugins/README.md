@@ -55,6 +55,7 @@ python3 plugin_registry.py
 node plugin_runner.cjs --manifest plugins/examples/attack-near-field-probe/manifest.json
 node plugin_runner.cjs --manifest plugins/examples/defense-adaptive-mask/manifest.json
 node plugin_runner.cjs --manifest plugins/examples/agent-cross-signal-guardian/manifest.json
+node plugin_smoke_test.cjs
 python3 build.py
 ```
 
