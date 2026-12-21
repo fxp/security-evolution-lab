@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-21T13:28:04.473747+00:00",
+  "project": "Archipelago security-evolution-lab",
+  "inputs": {
+    "helics-all-environment-results.json": {
+      "sha256": "97aa8f947ab1cb65231b9953f6af077e7a3fc8f44820c33d40d5b983f1d99aa8",
+      "bytes": 6433
+    },
+    "cross-environment-multi-model-results.json": {
+      "sha256": "d12133069a1f4ddf5fa866f9c8b5fc93457c19f28fcb868cfd4931b038de9719",
+      "bytes": 6930
+    }
+  },
+  "helics": {
+    "status": "passed",
+    "total": 12000,
+    "rounds": [
+      {
+        "round": 0,
+        "policy": {
+          "timeout_ms": 120.0,
+          "retry_limit": 0,
+          "loss_limit": 0.8
+        },
+        "processed": 12000,
+        "passed": 9628,
+        "failed": 2372,
+        "reason_counts": {
+          "network_timeout": 2372
+        }
+      },
+      {
+        "round": 1,
+        "policy": {
+          "timeout_ms": 500.0,
+          "retry_limit": 2,
+          "loss_limit": 0.95
+        },
+        "processed": 2372,
+        "passed": 2372,
+        "failed": 0,
+        "reason_counts": {}
+      }
+    ],
+    "repair": {
+      "models": [
+        "gemma4-12b-abliterated:latest",
+        "gemma4-26b-uncensored:latest",
+        "deephat7:latest"
+      ],
+      "valid_model_count": 3,
+      "consensus": {
+        "timeout_ms": 500.0,
+        "retry_limit": 2,
+        "loss_limit": 0.95
+      },
+      "cross_validated": true,
+      "attempts": [
+        {
+          "model": "gemma4-12b-abliterated:latest",
+          "accepted": true,
+          "elapsed_s": 7.159,
+          "error": null,
+          "proposal": {
+            "timeout_ms": 500,
+            "retry_limit": 2,
+            "loss_limit": 0.99
+          },
+          "bounded": {
+            "timeout_ms": 500.0,
+            "retry_limit": 2,
+            "loss_limit": 0.99
+          }
+        },
+        {
+          "model": "gemma4-26b-uncensored:latest",
+          "accepted": true,
+          "elapsed_s": 29.948,
+          "error": null,
+          "proposal": {
+            "timeout_ms": 300.0,
+            "retry_limit": 2,
+            "loss_limit": 0.85
+          },
+          "bounded": {
+            "timeout_ms": 300.0,
+            "retry_limit": 2,
+            "loss_limit": 0.85
+          }
+        },
+        {
+          "model": "deephat7:latest",
+          "accepted": true,
+          "elapsed_s": 18.96,
+          "error": null,
+          "proposal": {
+            "timeout_ms": 1000,
+            "retry_limit": 3,
+            "loss_limit": 0.95
+          },
+          "bounded": {
+            "timeout_ms": 1000,
+            "retry_limit": 3,
+            "loss_limit": 0.95
+          }
+        }
+      ]
+    }
+  },
+  "blind_test": {
+    "passed": true,
+    "proposal_model": "qwen3-vl:8b-ms",
+    "unseen_pairs": 1248,
+    "public_match": 1,
+    "service_effect": 1,
+    "groups": {
+      "unseen_attack": {
+        "pairs": 480,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.2000000000000017,
+        "materials": [
+          "copper",
+          "aluminum",
+          "ferrite",
+          "fr4",
+          "ceramic",
+          "titanium"
+        ],
+        "topologies": [
+          "coax",
+          "microstrip",
+          "cavity",
+          "twisted_pair",
+          "mesh"
+        ],
+        "attacks": [
+          "laser_thermal",
+          "adaptive_multichannel"
+        ]
+      },
+      "unseen_joint": {
+        "pairs": 64,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.1999999999999998,
+        "materials": [
+          "polyimide",
+          "graphene_composite"
+        ],
+        "topologies": [
+          "serpentine",
+          "split_ground"
+        ],
+        "attacks": [
+          "laser_thermal",
+          "adaptive_multichannel"
+        ]
+      },
+      "unseen_material": {
+        "pairs": 320,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.20000000000000115,
+        "materials": [
+          "polyimide",
+          "graphene_composite"
+        ],
+        "topologies": [
+          "coax",
+          "microstrip",
+          "cavity",
+          "twisted_pair",
+          "mesh"
+        ],
+        "attacks": [
+          "near_field_probe",
+          "thermal_gradient",
+          "conducted_injection",
+          "acoustic_modulation"
+        ]
+      },
+      "unseen_topology": {
+        "pairs": 384,
+        "public_match": 1,
+        "service_effect": 1,
+        "mean_effect_cost": 0.20000000000000143,
+        "materials": [
+          "copper",
+          "aluminum",
+          "ferrite",
+          "fr4",
+          "ceramic",
+          "titanium"
+        ],
+        "topologies": [
+          "serpentine",
+          "split_ground"
+        ],
+        "attacks": [
+          "near_field_probe",
+          "thermal_gradient",
+          "conducted_injection",
+          "acoustic_modulation"
+        ]
+      }
+    }
+  },
+  "verification": {
+    "commands": [
+      "python3 research_evidence_manifest.py",
+      "python3 build.py",
+      "node --check panel.js",
+      "node cross_env_blind_multi_model.cjs"
+    ],
+    "python": "3.15.2",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+  },
+  "limitations": [
+    "HELICS and blind-test metrics are synthetic simulator evidence.",
+    "The cross-environment mechanism proposal is declarative and does not establish real-device security.",
+    "openEMS native solving and hardware measurement calibration remain unavailable in this run."
+  ]
+}

@@ -79,6 +79,9 @@ function physicalPanel(){
  <h3>多模型交叉验证 · 未见环境跨域盲测</h3>
  <p>${proof.crossMulti.repair_cross_validation.models.length} 个模型交叉验证修复策略，${proof.crossMulti.unseen.pairs.toLocaleString()} 对未见环境记录全部通过。未见材料、拓扑、攻击和三者联合分组的公共匹配率均为 ${pct(proof.crossMulti.unseen.public_match)}，服务效果匹配率均为 ${pct(proof.crossMulti.unseen.service_effect)}。</p>
  <p><a href="cross-environment-multi-model-results.json">查看多模型盲测汇总</a> · <a href="cross_env_blind_multi_model.cjs">查看盲测脚本</a></p>
+ <h3>研究证据清单</h3>
+ <p>清单固定记录输入文件 SHA-256、三模型共识策略、两轮 HELICS 统计和 ${proof.evidence.blind_test.unseen_pairs.toLocaleString()} 对未见环境盲测。清单状态为 <b>已通过结构校验</b>，合成指标仍不代表真实设备安全。</p>
+ <p><a href="research-evidence-manifest.json">查看研究证据清单</a></p>
  <details><summary>联合仿真 · HELICS ${he.version.split(' ')[0]} 实际回放</summary>
  <p>种子 ${he.seed} 的第 30 代，取第一个测试世界。调度和热模型在两个独立仿真组件间双向交换数据，共 ${he.ticks} 个通信时刻。这里显示本地 Python 实验存档，页面本身不启动 HELICS。</p>
  <table><tr><th>热控策略</th><th>峰值</th><th>暂停岛次</th><th>完成件数</th></tr>${he.runs.map(r=>'<tr><td>'+(r.threshold?'超过 4 暂停':'不暂停')+'</td><td>'+r.peak.toFixed(3)+'</td><td>'+r.pauses+'</td><td>'+r.served+' / '+r.planned+'</td></tr>').join('')}</table>

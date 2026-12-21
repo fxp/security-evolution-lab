@@ -50,6 +50,16 @@ node cross_env_blind_multi_model.cjs
 python3 build.py
 ```
 
+`research_evidence_manifest.py` 生成可复核的研究证据清单。它会校验 HELICS 全量状态、多模型交叉验证、未见环境分组和盲测通过条件，并记录输入文件 SHA-256、模型策略、验证命令和限制。清单采用 fail-closed 规则，缺字段或失败结果不会生成通过清单。
+
+```sh
+python3 research_evidence_manifest.py
+python3 build.py
+node --check panel.js
+```
+
+清单中的盲测结果属于声明式合成机制指标。openEMS 原生求解和硬件实测校准仍需要额外依赖与测量数据。
+
 主例种子 2718 不纳入十组汇总。复测种子 5101 至 5110，常规与冲突测试种子分别加 7400000 和 7800000。各组均运行 30 代，预算 9，标记暴露上限 5%。同一世界中的订单相关，两个反事实也相关。没有据此计算独立样本置信区间。
 
 ---
