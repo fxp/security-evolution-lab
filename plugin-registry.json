@@ -1,0 +1,151 @@
+{
+  "schema": "archipelago.plugin-registry.v1",
+  "platform": {
+    "contract": "plugins/signal-simulator-contract.json",
+    "sandbox": "node-vm",
+    "review_required_for": [
+      "network",
+      "filesystem",
+      "native_solver",
+      "hidden_truth"
+    ],
+    "signals": [
+      "electromagnetic",
+      "thermal",
+      "acoustic",
+      "vibration",
+      "optical",
+      "timing",
+      "power"
+    ],
+    "actions": [
+      "probe",
+      "mask",
+      "delay",
+      "rate_limit",
+      "route",
+      "reset"
+    ]
+  },
+  "plugins": [
+    {
+      "schema": "archipelago.plugin.v1",
+      "id": "agent.cross-signal-guardian",
+      "name": "Cross-signal guardian agent",
+      "version": "0.1.0",
+      "kind": "agent",
+      "simulators": [
+        "electromagnetic",
+        "thermal",
+        "acoustic",
+        "vibration",
+        "optical",
+        "timing",
+        "power"
+      ],
+      "entry": "plugin.js",
+      "description": "A policy agent that chooses a bounded defense action from anonymous signal summaries.",
+      "permissions": {
+        "read_signals": [
+          "electromagnetic",
+          "thermal",
+          "acoustic",
+          "vibration",
+          "optical",
+          "timing",
+          "power"
+        ],
+        "emit_actions": [
+          "mask",
+          "delay",
+          "rate_limit",
+          "route"
+        ]
+      },
+      "limits": {
+        "timeout_ms": 50,
+        "state_bytes": 16384,
+        "max_actions": 4
+      },
+      "trust": "sandboxed",
+      "path": "plugins/examples/agent-cross-signal-guardian",
+      "entry_path": "plugins/examples/agent-cross-signal-guardian/plugin.js"
+    },
+    {
+      "schema": "archipelago.plugin.v1",
+      "id": "attack.near-field-probe",
+      "name": "Near-field probe sweep",
+      "version": "0.1.0",
+      "kind": "attack",
+      "simulators": [
+        "electromagnetic",
+        "thermal"
+      ],
+      "entry": "plugin.js",
+      "description": "Sweeps a bounded electromagnetic probe and records only public response deltas.",
+      "permissions": {
+        "read_signals": [
+          "electromagnetic",
+          "thermal",
+          "timing"
+        ],
+        "emit_actions": [
+          "probe"
+        ]
+      },
+      "limits": {
+        "timeout_ms": 25,
+        "state_bytes": 4096,
+        "max_actions": 2
+      },
+      "trust": "sandboxed",
+      "path": "plugins/examples/attack-near-field-probe",
+      "entry_path": "plugins/examples/attack-near-field-probe/plugin.js"
+    },
+    {
+      "schema": "archipelago.plugin.v1",
+      "id": "defense.adaptive-mask",
+      "name": "Adaptive multi-signal mask",
+      "version": "0.1.0",
+      "kind": "defense",
+      "simulators": [
+        "electromagnetic",
+        "thermal",
+        "acoustic",
+        "vibration",
+        "timing",
+        "power"
+      ],
+      "entry": "plugin.js",
+      "description": "Adds bounded masking and timing jitter when a public signal becomes distinguishable.",
+      "permissions": {
+        "read_signals": [
+          "electromagnetic",
+          "thermal",
+          "acoustic",
+          "vibration",
+          "timing",
+          "power"
+        ],
+        "emit_actions": [
+          "mask",
+          "delay",
+          "rate_limit"
+        ]
+      },
+      "limits": {
+        "timeout_ms": 25,
+        "state_bytes": 8192,
+        "max_actions": 4
+      },
+      "trust": "sandboxed",
+      "path": "plugins/examples/defense-adaptive-mask",
+      "entry_path": "plugins/examples/defense-adaptive-mask/plugin.js"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "plugin_count": 3,
+    "errors": []
+  }
+}
