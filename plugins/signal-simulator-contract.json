@@ -1,0 +1,28 @@
+{
+  "schema": "archipelago.signal-simulator.v1",
+  "description": "Platform-owned signal and action contract. Contributions may observe only declared signals and emit only bounded actions.",
+  "signals": [
+    {"id": "electromagnetic", "unit": "normalized_v_per_m", "range": [-15, 15], "sampling_hz": 1000000000, "source": "field.federate"},
+    {"id": "thermal", "unit": "celsius_delta", "range": [-40, 200], "sampling_hz": 30, "source": "thermal.federate"},
+    {"id": "acoustic", "unit": "normalized_db", "range": [0, 15], "sampling_hz": 48000, "source": "sensor.federate"},
+    {"id": "vibration", "unit": "normalized_g", "range": [0, 15], "sampling_hz": 20000, "source": "sensor.federate"},
+    {"id": "optical", "unit": "normalized_lux", "range": [0, 15], "sampling_hz": 30, "source": "sensor.federate"},
+    {"id": "timing", "unit": "milliseconds", "range": [0, 1000], "sampling_hz": 1000, "source": "runtime.federate"},
+    {"id": "power", "unit": "watt", "range": [0, 100], "sampling_hz": 1000000, "source": "power.federate"}
+  ],
+  "actions": [
+    {"id": "probe", "description": "request a bounded observation or perturbation", "fields": ["channel", "amplitude", "duration_ms"]},
+    {"id": "mask", "description": "add bounded noise or quantization to an exposed signal", "fields": ["channel", "strength", "duration_ms"]},
+    {"id": "delay", "description": "add bounded randomized response delay", "fields": ["milliseconds", "jitter"]},
+    {"id": "rate_limit", "description": "limit observation or service frequency", "fields": ["channel", "per_second"]},
+    {"id": "route", "description": "move a request through an approved alternate path", "fields": ["path", "ttl"]},
+    {"id": "reset", "description": "reset plugin-local state only", "fields": []}
+  ],
+  "context": {
+    "signals": "current platform-owned observations only",
+    "history": "bounded recent observations, without hidden labels",
+    "state": "plugin-local state, capped by manifest",
+    "metadata": "public simulator metadata such as tick and environment family",
+    "forbidden": ["hidden_truth", "secret_labels", "judge_state", "future_ticks", "filesystem", "network", "process"]
+  }
+}

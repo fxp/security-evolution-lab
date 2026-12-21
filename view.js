@@ -64,10 +64,10 @@ function render(){
 }
 function bars(p){return '<div class="bars">'+p.map((x,i)=>'<div><label>'+Lab.weather[i]+'<b>'+x+'%</b></label><i><b style="width:'+x+'%"></b></i></div>').join('')+'</div>'}
 function table(a,b){return '<table><tr><th>同一组订单</th><th>起始方案</th><th>本代方案</th></tr>'+[['重复交付',v=>v.dup+' 单'],['未交付',v=>v.miss+' 单'],['正确交付',v=>pct(v.ok/v.total)],['最差世界交付率',v=>pct(v.worst)],['标记暴露',v=>pct(v.leak/v.total)]].map(([s,f])=>'<tr><td>'+s+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>').join('')+'</table>'}
-const nav=['本轮对抗','设计谱系','异地盲测','造物实验','世界规则','复现实验','物理演化','开放机制','研究总览']
+const nav=['本轮对抗','设计谱系','异地盲测','造物实验','世界规则','复现实验','物理演化','开放机制','研究总览','插件平台']
 function tab(i){if(i>=2)stop();page=i;content()}
 function content(){
- el('tabs').innerHTML=[8,6,0,1,2,3,4,5,7].map(i=>'<button class="'+(i===page?'sel':'')+'" onclick="tab('+i+')">'+nav[i]+'</button>').join('')
+ el('tabs').innerHTML=[8,9,6,0,1,2,3,4,5,7].map(i=>'<button class="'+(i===page?'sel':'')+'" onclick="tab('+i+')">'+nav[i]+'</button>').join('')
  let g=S.champ,w=S.stress[0],v=Lab.test(g,w,true)
  let ex=v.events.find(x=>x.n===2)||v.events.find(x=>!x.n)||v.events.find(x=>x.pub)
  let title=ex?'第 '+(ex.t+1)+' 拍 · '+islands[ex.z]+' · '+['未交付','标记暴露','重复交付'][ex.n]:'此情境暂无失败记录'
@@ -88,6 +88,7 @@ function content(){
  if(page===6)body=physicalPanel()
  if(page===7)body=mechanismPanel()
  if(page===8)body=researchOverviewPanel()
+ if(page===9)body=pluginPlatformPanel()
  if(page===2&&blind?.physical)body+=examTable(blind.physical)
  if(page===1&&Lab.extended(g))body+='<div class="box">确定没有派单时的专用规则　单人 '+(Lab.actions[g[11]-1]||'沿用未知')+'　排队 '+(Lab.actions[g[12]-1]||'沿用未知')+'</div>'
  if(page===2&&blind&&blind.gen===S.gen&&!S.innovation)body+='<div class="box"><h3>从失败中扩充训练环境</h3><p>后代将用新订单学习这种联合失效。该类情境此后仅用于回归验证。也可让蓝队花 1 点区分从未发出与结果未知。</p><div class="tools sp">'+(S.revision?'':'<button onclick="expand(1)">加入联合失效</button>')+'<button class="primary" onclick="expand(2)">加入联合失效并开放发送记录</button></div></div>'

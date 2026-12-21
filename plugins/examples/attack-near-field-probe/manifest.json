@@ -1,0 +1,13 @@
+{
+  "schema": "archipelago.plugin.v1",
+  "id": "attack.near-field-probe",
+  "name": "Near-field probe sweep",
+  "version": "0.1.0",
+  "kind": "attack",
+  "simulators": ["electromagnetic", "thermal"],
+  "entry": "plugin.js",
+  "description": "Sweeps a bounded electromagnetic probe and records only public response deltas.",
+  "permissions": {"read_signals": ["electromagnetic", "thermal", "timing"], "emit_actions": ["probe"]},
+  "limits": {"timeout_ms": 25, "state_bytes": 4096, "max_actions": 2},
+  "trust": "sandboxed"
+}

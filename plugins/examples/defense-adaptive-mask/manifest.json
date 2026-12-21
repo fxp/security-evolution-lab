@@ -1,0 +1,13 @@
+{
+  "schema": "archipelago.plugin.v1",
+  "id": "defense.adaptive-mask",
+  "name": "Adaptive multi-signal mask",
+  "version": "0.1.0",
+  "kind": "defense",
+  "simulators": ["electromagnetic", "thermal", "acoustic", "vibration", "timing", "power"],
+  "entry": "plugin.js",
+  "description": "Adds bounded masking and timing jitter when a public signal becomes distinguishable.",
+  "permissions": {"read_signals": ["electromagnetic", "thermal", "acoustic", "vibration", "timing", "power"], "emit_actions": ["mask", "delay", "rate_limit"]},
+  "limits": {"timeout_ms": 25, "state_bytes": 8192, "max_actions": 4},
+  "trust": "sandboxed"
+}

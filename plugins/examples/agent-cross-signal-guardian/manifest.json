@@ -1,0 +1,13 @@
+{
+  "schema": "archipelago.plugin.v1",
+  "id": "agent.cross-signal-guardian",
+  "name": "Cross-signal guardian agent",
+  "version": "0.1.0",
+  "kind": "agent",
+  "simulators": ["electromagnetic", "thermal", "acoustic", "vibration", "optical", "timing", "power"],
+  "entry": "plugin.js",
+  "description": "A policy agent that chooses a bounded defense action from anonymous signal summaries.",
+  "permissions": {"read_signals": ["electromagnetic", "thermal", "acoustic", "vibration", "optical", "timing", "power"], "emit_actions": ["mask", "delay", "rate_limit", "route"]},
+  "limits": {"timeout_ms": 50, "state_bytes": 16384, "max_actions": 4},
+  "trust": "sandboxed"
+}

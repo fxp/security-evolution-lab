@@ -21,7 +21,8 @@ env_sweep={k:env_sweep_raw[k] for k in ['status','passed','count','materials','t
 helics_all=json.loads((base/'helics-all-environment-results.json').read_text())
 cross_multi=json.loads((base/'cross-environment-multi-model-results.json').read_text())
 evidence=json.loads((base/'research-evidence-manifest.json').read_text())
-proof={'n':n,'runs':len(batch),'helics':coupled,'federation':federation,'open':open_proof,'llm':llm,'repair':repair,'cross':cross,'crossV2':cross_v2,'crossMulti':cross_multi,'evidence':evidence,'measured':measured,'openems':openems,'environmentCatalog':env_catalog,'environmentSweep':env_sweep,'helicsAll':helics_all,'mujoco':mujoco,'fieldCalibration':field_cal,'rates':{k:sum(x['report'][k]['top']['acc']*x['report']['orders'] for x in batch)/n for k in ['original','evolved','control','drift','refit']} }
+plugins=json.loads((base/'plugin-registry.json').read_text())
+proof={'n':n,'runs':len(batch),'helics':coupled,'federation':federation,'open':open_proof,'llm':llm,'repair':repair,'cross':cross,'crossV2':cross_v2,'crossMulti':cross_multi,'evidence':evidence,'plugins':plugins,'measured':measured,'openems':openems,'environmentCatalog':env_catalog,'environmentSweep':env_sweep,'helicsAll':helics_all,'mujoco':mujoco,'fieldCalibration':field_cal,'rates':{k:sum(x['report'][k]['top']['acc']*x['report']['orders'] for x in batch)/n for k in ['original','evolved','control','drift','refit']} }
 conflict=json.loads((base/'contract.json').read_text())
 without=json.loads((base/'ablation.json').read_text())
 def mean(rows,f):
