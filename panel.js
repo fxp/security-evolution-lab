@@ -30,6 +30,7 @@ function physicalPanel(){
  const P=S.phys,q=P.current,h=q.h,first=P.history[0]
  const changes=P.history.filter((x,i,a)=>!i||x.h.join()!==a[i-1].h.join())
  const rates=proof.rates,he=proof.helics,c=proof.conflict
+ const fc=proof.fieldCalibration||{},fs=proof.federation?.fields?.stats||{},stepsEm=fc.summary?.steps_em||fs.steps_em||0,stepsThermal=fc.summary?.steps_thermal||fs.steps_thermal||0,storedHeat=fc.summary?.stored_heat_fraction??fc.thermal?.stored_fraction??0
  const per=q.single.map((x,i)=>({a:x,k:i})).sort((a,b)=>b.a-a.a)
  return `<div class="proof"><div class="two">
  <section class="panel"><div class="row"><h2>观察者只看九列数字</h2><span class="badge">从零拟合 · 45 种组合</span></div>
@@ -61,7 +62,7 @@ function physicalPanel(){
  <p>物理 federate 当前由 MuJoCo 4.2.0 驱动。自由落体校准误差 ${proof.mujoco.calibration.time_error.toFixed(4)} 秒，盲测位置 RMSE ${proof.mujoco.blind.position_rmse.toFixed(4)}，${proof.mujoco.blind.passed?"盲测通过":"盲测未通过"}。校准集和盲测集使用不同的力序列。</p>
  <table><tr><th>校准项</th><th>结果</th><th>阈值</th></tr><tr><td>自由落体时间误差</td><td>${proof.mujoco.calibration.time_error.toFixed(4)} 秒</td><td>&lt; 0.01 秒</td></tr><tr><td>盲测位置 RMSE</td><td>${proof.mujoco.blind.position_rmse.toFixed(4)}</td><td>&lt; 0.01</td></tr></table>
  <h3>高保真场耦合校准</h3>
- <p>MuJoCo 的力、速度和功率进入二维 FDTD 电磁场与有限体积热扩散模型。openEMS 适配器状态为 ${proof.openems.available?(proof.openems.passed?"已运行并通过":"已发现但求解失败"):"未安装或未加载"}。降阶场校准检查 ${proof.fieldCalibration.passed?"通过":"未通过"}，电磁步数 ${proof.fieldCalibration.summary.steps_em}，热步数 ${proof.fieldCalibration.summary.steps_thermal}，存储热量比例 ${proof.fieldCalibration.summary.stored_heat_fraction.toFixed(4)}。</p>
+ <p>MuJoCo 的力、速度和功率进入二维 FDTD 电磁场与有限体积热扩散模型。openEMS 适配器状态为 ${proof.openems.available?(proof.openems.passed?"已运行并通过":"已发现但求解失败"):"未安装或未加载"}。降阶场校准检查 ${proof.fieldCalibration.passed?"通过":"未通过"}，电磁步数 ${stepsEm}，热步数 ${stepsThermal}，存储热量比例 ${Number(storedHeat).toFixed(4)}。</p>
  <table><tr><th>检查</th><th>结果</th></tr><tr><td>有限值 / CFL</td><td>${proof.fieldCalibration.checks.finite} / ${proof.fieldCalibration.checks.cfl}</td></tr><tr><td>热稳定 / 热量非负</td><td>${proof.fieldCalibration.checks.thermal_stable} / ${proof.fieldCalibration.checks.heat_nonnegative}</td></tr></table>
  <h3>实测数据校准入口</h3>
  <p>校准器读取 <code>measured-data.csv</code>，要求力、速度、功率、电磁探头电压和温度列，并保留最后四分之一做盲测。当前状态为 <b>${proof.measured.status}</b>。${proof.measured.passed?"实测校准通过":"尚未产生实测校准结论"}。</p>
@@ -87,6 +88,30 @@ function physicalPanel(){
  <table><tr><th>热控策略</th><th>峰值</th><th>暂停岛次</th><th>完成件数</th></tr>${he.runs.map(r=>'<tr><td>'+(r.threshold?'超过 4 暂停':'不暂停')+'</td><td>'+r.peak.toFixed(3)+'</td><td>'+r.pauses+'</td><td>'+r.served+' / '+r.planned+'</td></tr>').join('')}</table>
  <p>简单阈值策略在这一条轨迹中使峰值上升。该模型为无量纲三节点热网络，未做设备标定。<a href="coupled-results.json">查看逐拍数据</a></p></details>
  </section></div>`
+}
+
+function researchOverviewPanel(){
+ const e=proof.evidence||{},h=proof.helicsAll||{},b=e.blind_test||{},g=b.groups||{},v=e.verification||{}
+ const rounds=h.rounds||[],r0=rounds[0]||{},r1=rounds[1]||{},repair=r0.repair||(proof.crossMulti||{}).repair_cross_validation||{}
+ const groupOrder=[['unseen_material','未见材料'],['unseen_topology','未见拓扑'],['unseen_attack','未见攻击'],['unseen_joint','联合变化']]
+ const groupRows=groupOrder.map(([key,label])=>{const x=g[key]||{};return '<tr><td>'+label+'</td><td>'+((x.pairs||0).toLocaleString())+'</td><td>'+pct(x.public_match||0)+'</td><td>'+pct(x.service_effect||0)+'</td></tr>'}).join('')
+ return '<div class="research"><section class="research-hero">'+
+ '<small class="research-kicker">GITHUB RESEARCH · EVIDENCE FIRST</small><h2>研究总览：让模型在可审计环境里发明防御</h2>'+
+ '<p>当前主线把物理、网络、热、电磁和模型修复放进同一套可重放实验记录。页面先展示已经跑完的研究，再进入交互式群岛模拟。</p>'+
+ '<div class="research-links"><button class="primary" onclick="tab(6)">进入交互实验</button><a href="https://github.com/fxp/security-evolution-lab" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 ↗</a><a href="research-evidence-manifest.json" target="_blank" rel="noopener noreferrer">证据清单 ↗</a></div>'+
+ '<div class="research-grid"><div class="research-card"><small>HELICS 全量烟测</small><b>'+((h.total||0).toLocaleString())+'</b><small>环境 · '+(h.passed?'最终全部通过':'仍有失败')+'</small></div>'+
+ '<div class="research-card"><small>未见环境盲测</small><b>'+((b.unseen_pairs||0).toLocaleString())+'</b><small>对记录 · 四类分组</small></div>'+ 
+ '<div class="research-card"><small>修复交叉验证</small><b>'+((repair.valid_model_count||3))+'</b><small>个模型 · '+(repair.cross_validated?'共识通过':'待复核')+'</small></div>'+ 
+ '<div class="research-card"><small>证据校验</small><b>'+((e.inputs?Object.keys(e.inputs).length:0))+'</b><small>份输入 SHA-256 固定</small></div></div></section>'+
+ '<div class="two"><section class="panel"><div class="row"><h2>研究结论</h2><span class="badge">合成环境证据</span></div>'+ 
+ '<div class="box"><b>修复器从失败中生成策略</b><p>首轮 '+((r0.failed||0).toLocaleString())+' 个超时失败进入第二轮，修复后重跑 '+((r1.processed||0).toLocaleString())+' 个环境，最终 '+((r1.passed||0).toLocaleString())+' 个通过。共识策略：'+(JSON.stringify(repair.consensus||h.final_policy||{}))+'。</p></div>'+ 
+ '<div class="box"><b>未见变化仍保持公共输出匹配</b><p>'+((b.unseen_pairs||0).toLocaleString())+' 对未见材料、拓扑、攻击和联合变化记录的公共匹配率 '+pct(b.public_match||0)+'，服务效果匹配率 '+pct(b.service_effect||0)+'。这说明声明式机制接口和盲测流程可重放。</p></div>'+ 
+ '<div class="research-note"><b>事实边界</b><p>这些数字来自合成模拟器。openEMS 原生求解和硬件实测校准在本轮仍不可用；跨环境机制提案也不能推出真实设备的电磁攻击成功率或安全性。</p></div></section>'+ 
+ '<section class="panel"><div class="row"><h2>证据审计</h2><span class="badge">'+(e.schema?'manifest schema '+e.schema:'未记录')+'</span></div>'+ 
+ '<table><tr><th>检查项</th><th>状态</th></tr><tr><td>输入文件 SHA-256</td><td>'+(e.inputs?'已记录 '+Object.keys(e.inputs).length+' 份':'缺失')+'</td></tr><tr><td>HELICS 两轮统计</td><td>'+(rounds.length+' 轮 · '+(h.passed?'通过':'未通过'))+'</td></tr><tr><td>模型共识</td><td>'+((repair.valid_model_count||0))+' 个有效模型 · '+(repair.cross_validated?'通过':'未通过')+'</td></tr><tr><td>盲测分组</td><td>'+groupOrder.length+' 组 · '+(b.unseen_pairs||0)+' 对</td></tr><tr><td>复现命令</td><td>'+((v.commands||[]).length)+' 条已登记</td></tr></table>'+ 
+ '<div class="research-links"><a href="helics-all-environment-results.json" target="_blank" rel="noopener noreferrer">HELICS 汇总</a><a href="cross-environment-multi-model-results.json" target="_blank" rel="noopener noreferrer">盲测汇总</a><a href="research-campaign.md" target="_blank" rel="noopener noreferrer">研究记录</a></div></section></div>'+ 
+ '<section class="panel sp"><div class="row"><h2>未见环境盲测拆分</h2><small>每组独立记录公共输出与服务效果</small></div><table><tr><th>封存变化</th><th>记录数</th><th>公共匹配率</th><th>服务效果匹配率</th></tr>'+groupRows+'</table></section>'+ 
+ '<section class="panel sp"><h2>下一步校准路线</h2><div class="research-timeline"><div class="box"><b>01 · 接口</b><p>保持声明式机制、时间推进、因果检查和回退审计。</p></div><div class="box"><b>02 · 引擎</b><p>接入 openEMS 或 COMSOL，并用同一输入输出协议替换降阶场模型。</p></div><div class="box"><b>03 · 实测</b><p>导入电磁探头、功率和温度数据，封存材料与拓扑做校准盲测。</p></div><div class="box"><b>04 · 演化</b><p>让红队、蓝队和模型只看到允许的观测，按跨环境失败自动生成下一轮提案。</p></div></div></section></div>'
 }
 
 function mechanismPanel(){

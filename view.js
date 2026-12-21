@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%',pad=x=>String(x).padStart(2,'0')
-let S,timer=null,film=null,page=6,blind=null,records=[],entry='',proposals=[],tip=''
+let S,timer=null,film=null,page=8,blind=null,records=[],entry='',proposals=[],tip=''
 let fmt=g=>Lab.traits.map((a,i)=>i===2&&g[1]!==2?'':a[g[i]]).filter(Boolean).concat(Lab.extended(g)?['保留发送记录']:[])
 const islands=['林湾','白崖','南浦']
 function terrain(z,cx,cy,es){
@@ -60,14 +60,14 @@ function render(){
  <div class="row sp"><h3>本代入选设计</h3><small>成本 ${Lab.cost(S.champ)} / ${S.b} 点</small></div>
  <div class="genes">${fmt(S.champ).map(s=>'<span>'+s+'</span>').join('')}</div>${curve()}`
  el('seed').textContent='种子 '+S.seed
- map();pulse();if(page<2||page===6)content()
+ map();pulse();if(page<2||page===6||page===8)content()
 }
 function bars(p){return '<div class="bars">'+p.map((x,i)=>'<div><label>'+Lab.weather[i]+'<b>'+x+'%</b></label><i><b style="width:'+x+'%"></b></i></div>').join('')+'</div>'}
 function table(a,b){return '<table><tr><th>同一组订单</th><th>起始方案</th><th>本代方案</th></tr>'+[['重复交付',v=>v.dup+' 单'],['未交付',v=>v.miss+' 单'],['正确交付',v=>pct(v.ok/v.total)],['最差世界交付率',v=>pct(v.worst)],['标记暴露',v=>pct(v.leak/v.total)]].map(([s,f])=>'<tr><td>'+s+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>').join('')+'</table>'}
-const nav=['本轮对抗','设计谱系','异地盲测','造物实验','世界规则','复现实验','物理演化','开放机制']
+const nav=['本轮对抗','设计谱系','异地盲测','造物实验','世界规则','复现实验','物理演化','开放机制','研究总览']
 function tab(i){if(i>=2)stop();page=i;content()}
 function content(){
- el('tabs').innerHTML=[6,0,1,2,3,4,5,7].map(i=>'<button class="'+(i===page?'sel':'')+'" onclick="tab('+i+')">'+nav[i]+'</button>').join('')
+ el('tabs').innerHTML=[8,6,0,1,2,3,4,5,7].map(i=>'<button class="'+(i===page?'sel':'')+'" onclick="tab('+i+')">'+nav[i]+'</button>').join('')
  let g=S.champ,w=S.stress[0],v=Lab.test(g,w,true)
  let ex=v.events.find(x=>x.n===2)||v.events.find(x=>!x.n)||v.events.find(x=>x.pub)
  let title=ex?'第 '+(ex.t+1)+' 拍 · '+islands[ex.z]+' · '+['未交付','标记暴露','重复交付'][ex.n]:'此情境暂无失败记录'
@@ -87,6 +87,7 @@ function content(){
  if(page===5)body=lesson()
  if(page===6)body=physicalPanel()
  if(page===7)body=mechanismPanel()
+ if(page===8)body=researchOverviewPanel()
  if(page===2&&blind?.physical)body+=examTable(blind.physical)
  if(page===1&&Lab.extended(g))body+='<div class="box">确定没有派单时的专用规则　单人 '+(Lab.actions[g[11]-1]||'沿用未知')+'　排队 '+(Lab.actions[g[12]-1]||'沿用未知')+'</div>'
  if(page===2&&blind&&blind.gen===S.gen&&!S.innovation)body+='<div class="box"><h3>从失败中扩充训练环境</h3><p>后代将用新订单学习这种联合失效。该类情境此后仅用于回归验证。也可让蓝队花 1 点区分从未发出与结果未知。</p><div class="tools sp">'+(S.revision?'':'<button onclick="expand(1)">加入联合失效</button>')+'<button class="primary" onclick="expand(2)">加入联合失效并开放发送记录</button></div></div>'
@@ -117,8 +118,8 @@ function file(name,data){const u=URL.createObjectURL(new Blob([JSON.stringify(da
 function brief(){file('island-design-'+S.gen,{task:'在预算内为虚构群岛设计交付机制。只返回一个 JSON 对象，唯一字段 g 为 11 个整数。依次尽量消除重复、降低最坏世界的超限标记暴露，并提高正确交付。',rules:guide().replace(/<[^>]*>/g,' '),choices:Lab.traits,senses:Lab.senses,actions:Lab.actions,incumbent:{g:S.champ.slice(0,11)},training:S.train,worlds:S.worlds.map(w=>w.p),weather:Lab.weather})}
 function save(){file('archipelago-'+S.seed+'-g'+S.gen,{version:2,physical:S.phys,seed:S.seed,budget:S.b,privacy:S.limit,generation:S.gen,revision:S.revision,innovation:S.innovation,trialCount:S.trials,proposals,history:S.history,training:S.train,trainingWorlds:S.worlds.map(({p,id})=>({p,id})),champion:S.champ,tests:records})}
 function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ 继续演化'}
-function run(){if(timer){stop();return}if(page>1&&page!==6)tab(6);el('play').textContent='Ⅱ 暂停演化';advance();timer=setInterval(()=>{if(S.gen>=1000)stop();else advance()},650)}
-function advance(n=1){stopFilm();if(page>1&&page!==6)tab(6);for(let i=0;i<n&&S.gen<1000;i++)Lab.evolve(S);tip='';entry='';render();if(S.gen>=1000){stop();el('play').textContent='已达千代 · 可重建世界'}}
+function run(){if(timer){stop();return}if(page>1&&page!==6&&page!==8)tab(6);el('play').textContent='Ⅱ 暂停演化';advance();timer=setInterval(()=>{if(S.gen>=1000)stop();else advance()},650)}
+function advance(n=1){stopFilm();if(page>1&&page!==6&&page!==8)tab(6);for(let i=0;i<n&&S.gen<1000;i++)Lab.evolve(S);tip='';entry='';render();if(S.gen>=1000){stop();el('play').textContent='已达千代 · 可重建世界'}}
 function step(){stop();advance()}
 function batch(){stop();advance(30)}
 function validate(){
@@ -140,6 +141,6 @@ function reset(){
  S.phys=Physical.init(S.seed)
  S.phys.contract=+el('mission').value>=2
  S.phys.withoutPrivacy=Boolean(+el('mission').value%2)
- el('config').close();blind=null;records=[];proposals=[];entry='';tip='';page=6;el('world').value=-1;el('tick').value=5;stop();advance()
+ el('config').close();blind=null;records=[];proposals=[];entry='';tip='';page=8;el('world').value=-1;el('tick').value=5;stop();advance()
 }
 S=Lab.init(2718,9,5);S.phys=Physical.init(S.seed);advance()
